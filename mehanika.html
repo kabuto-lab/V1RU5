@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VYRUS v2 Game Mechanics Migration Guide</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        h1, h2 {
+            color: #2c3e50;
+        }
+        h2 {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 5px;
+        }
+        .section {
+            margin-bottom: 30px;
+        }
+        .subsection {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+        ul, ol {
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+        .highlight {
+            background-color: #e8f4fd;
+            padding: 10px;
+            border-left: 4px solid #3498db;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>VYRUS v2 Game Mechanics Migration Guide</h1>
+
+    <div class="section">
+        <h2>1. Visual Grid Formation</h2>
+        
+        <div class="subsection">
+            <h3>Grid Structure</h3>
+            <ul>
+                <li><strong>Grid Size</strong>: 127 × 53 cells (6,731 total cells)</li>
+                <li><strong>Initial State</strong>: All cells start empty (value = 0)</li>
+                <li><strong>Starting Positions</strong>: Each player's virus starts in a corner with padding:
+                    <ul>
+                        <li>Top-left: Player 1 (17 cells from left, 7 from top)</li>
+                        <li>Top-right: Player 2 (17 cells from right, 7 from top)</li>
+                        <li>Bottom-left: Player 3 (17 cells from left, 7 from bottom)</li>
+                        <li>Bottom-right: Player 4 (17 cells from right, 7 from bottom)</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+        
+        <div class="subsection">
+            <h3>Cell Representation</h3>
+            <ul>
+                <li>Each cell uses a <strong>packed integer</strong> format: <code>0xOOOOGGGGCCCC00FF</code>
+                    <ul>
+                        <li><code>OOOO</code> = Owner ID (0-15, where 0 = empty)</li>
+                        <li><code>GGGG</code> = Growth value (0-255, scaled from 0-100)</li>
+                        <li><code>CCCC</code> = Burst cooldown (0-255)</li>
+                        <li><code>FF</code> = Latency flag (1 = dormant, 0 = active)</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+        
+        <div class="subsection">
+            <h3>Visual Effects</h3>
+            <ul>
+                <li><strong>Growth Visualization</strong>: Color opacity represents growth level (0-100%)</li>
+                <li><strong>Latency Effect</strong>: Dormant cells appear more transparent</li>
+                <li><strong>Visual Indicators</strong>:
+                    <ul>
+                        <li>Mutation: Small rainbow-colored circle</li>
+                        <li>Aggression: Red flash effect</li>
+                        <li>Defense: Blue border</li>
+                        <li>Energy: Green pulsing indicator</li>
+                        <li>Stealth: Gray fade effect</li>
+                        <li>Burst: Orange explosion animation</li>
+                        <li>Host Range: Purple radial gradient</li>
+                        <li>Latency: Indigo pulsing</li>
+                        <li>Hijack: Emerald rotating effect</li>
+                        <li>Toxin: Fuchsia indicator</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+        
+        <div class="subsection">
+            <h3>Rendering Performance</h3>
+            <ul>
+                <li>Uses <strong>Canvas-based</strong> rendering for performance</li>
+                <li>Implements grid reduction: renders at lower resolution (1.5x larger cells)</li>
+                <li><strong>Active Cells Manager</strong> tracks only relevant cells to process</li>
+                <li>Visual effects are managed separately with expiration times</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>2. Virus Battle Mechanics</h2>
+        
+        <div class="subsection">
+            <h3>Core Parameters</h3>
+            <p>Each virus has 10 configurable parameters:</p>
+            <ul>
+                <li><strong>Mutation</strong> (0-10): Adaptation & takeover resistance</li>
+                <li><strong>Aggression</strong> (0-10): Spread chance & offensive power</li>
+                <li><strong>Defense</strong> (0-10): Territory stability</li>
+                <li><strong>Energy</strong> (0-10): Base growth rate</li>
+                <li><strong>Stealth</strong> (0-10): Evade detection & boost latency</li>
+                <li><strong>Burst Size</strong> (0-10): Explosive replication (risky)</li>
+                <li><strong>Host Range</strong> (0-10): Versatility (penalizes efficiency)</li>
+                <li><strong>Latency</strong> (0-10): Dormancy survival mechanic</li>
+                <li><strong>Hijack Efficiency</strong> (0-10): Replication speed boost</li>
+                <li><strong>Toxin Payload</strong> (0-10): Direct damage to rivals</li>
+            </ul>
+        </div>
+        
+        <div class="subsection">
+            <h3>Growth Mechanics</h3>
+            <ul>
+                <li><strong>Base Growth Rate</strong>: <code>(energy + 4) / 12</code> per turn</li>
+                <li><strong>Hijack Efficiency Boost</strong>: <code>growth *= (1 + hijackEfficiency / 15)</code></li>
+                <li><strong>Host Range Penalty</strong>: <code>growth *= (1 - hostRange / 30)</code></li>
+                <li>Growth is capped at 100 units</li>
+                <li>Growth rate is reduced by 0.05 per turn if in latency state</li>
+            </ul>
+        </div>
+        
+        <div class="subsection">
+            <h3>Spread Mechanics</h3>
+            <ul>
+                <li><strong>Spread Chance</strong>: <code>(aggression + stealth + 4) / 18 * 0.75</code></li>
+                <li>Spreads to adjacent cells (up, down, left, right)</li>
+                <li>Initial growth for new cells: <code>25 + mutation * 2 + stealth</code></li>
+            </ul>
+        </div>
+        
+        <div class="subsection">
+            <h3>Combat System</h3>
+            <ul>
+                <li><strong>Attacker Power</strong>: <code>(aggression + mutation + toxinPayload * 0.7) * (growth / 100) * (1 + stealth / 20)</code></li>
+                <li><strong>Defender Power</strong>: <code>(defense + mutation + latency * 0.5) * (growth / 100) * (0.9 + stealth / 30)</code></li>
+                <li>Attacker wins if <code>power > defenderPower</code> and random roll below spread chance</li>
+                <li>Winner takes the cell with growth: <code>min(100, targetGrowth + 5 + mutation)</code></li>
+            </ul>
+        </div>
+        
+        <div class="subsection">
+            <h3>Burst Mechanics</h3>
+            <ul>
+                <li>Triggers when growth ≥ 95 and burst cooldown is 0</li>
+                <li>Affects up to <code>burstSize</code> adjacent cells</li>
+                <li>Can spread to empty cells or attack rival cells</li>
+                <li>After bursting: 30% chance of cell death if <code>burstSize > 7</code>, otherwise growth reduced by 40</li>
+                <li>Sets burst cooldown to 8 turns</li>
+            </ul>
+        </div>
+        
+        <div class="subsection">
+            <h3>Latency System</h3>
+            <ul>
+                <li>Viruses enter dormant state when under attack or low on health</li>
+                <li><strong>Awaken Chance</strong>: <code>(latency + 2) / 50</code> when growth > 20</li>
+                <li>Upon awakening: <code>growth += 15 + latency * 2</code></li>
+                <li>Dormant cells have reduced growth rate</li>
+            </ul>
+        </div>
+        
+        <div class="subsection">
+            <h3>Toxin System</h3>
+            <ul>
+                <li><strong>Damage Calculation</strong>: <code>toxinPayload * 0.3 * (attackerGrowth / 100)</code></li>
+                <li>Applied directly to rival virus in contested cells</li>
+                <li>Can push rival into latency if <code>growth < 30</code> and rival has high latency</li>
+            </ul>
+        </div>
+        
+        <div class="subsection">
+            <h3>Win Condition</h3>
+            <ul>
+                <li>Victory achieved when a virus controls <strong>75% or more</strong> of the battlefield</li>
+                <li>Game ends and "Game Over" state is triggered</li>
+            </ul>
+        </div>
+        
+        <div class="subsection">
+            <h3>Performance Optimizations</h3>
+            <ul>
+                <li><strong>Active Cells Manager</strong>: Only processes active cells and their neighbors</li>
+                <li><strong>Calculation Cache</strong>: Caches frequently computed values</li>
+                <li><strong>Packed Integer Representation</strong>: Efficient cell state storage</li>
+                <li><strong>Canvas-based Rendering</strong>: Optimized visual updates</li>
+                <li><strong>Visual Effect Limiting</strong>: Maximum of 1000 effects to prevent memory bloat</li>
+            </ul>
+        </div>
+        
+        <div class="highlight">
+            <p><strong>Note</strong>: This system can be ported to other frameworks by implementing the core data structures (grid with packed integers) and the battle logic (growth, spread, combat, burst, latency, toxin mechanics) separately from the visualization layer.</p>
+        </div>
+    </div>
+</body>
+</html>

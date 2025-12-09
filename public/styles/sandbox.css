@@ -1,0 +1,312 @@
+/* Font import for better cross-platform compatibility */
+@font-face {
+  font-family: 'PIXY';
+  src: url('./fnt/PIXY.ttf') format('truetype'),
+       url('./fnt/PIXY.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap; /* Improves loading performance */
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'PIXY', 'Courier New', 'Consolas', 'Monaco', monospace; /* Using PIXY font with comprehensive fallbacks */
+  background: #0d0d0d; /* Dark background */
+  height: 100vh;
+  overflow: hidden;
+  color: #f0f0f0; /* Lighter text for better contrast */
+}
+
+.container {
+  display: flex;
+  height: 100vh;
+  position: relative;
+}
+
+/* Burger menu button */
+.burger-menu {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 1001;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 30px;
+  height: 25px;
+  cursor: pointer;
+}
+
+.burger-menu span {
+  display: block;
+  height: 3px;
+  width: 100%;
+  background-color: #f0f0f0;
+  border-radius: 3px;
+  transition: all 0.3s ease;
+}
+
+/* Fixed icon menu - always visible on the left */
+.fixed-icon-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 60px;
+  height: 100vh;
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 70px; /* Account for burger menu */
+  gap: 15px;
+  background: rgba(20, 20, 20, 0.7);
+}
+
+.menu-icon {
+  font-size: 1.5rem;
+  text-decoration: none;
+  color: #f0f0f0;
+  padding: 8px;
+  border-radius: 5px;
+  transition: background 0.2s;
+  display: block;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.menu-icon .material-icons {
+  font-size: 24px;
+}
+
+.menu-icon:hover {
+  background: rgba(100, 100, 100, 0.3);
+}
+
+/* Side menu */
+.side-menu {
+  position: fixed;
+  left: -250px;
+  top: 0;
+  width: 250px;
+  height: 100vh;
+  background: rgba(20, 20, 20, 0.95);
+  padding: 20px;
+  transition: left 0.3s ease;
+  z-index: 1000;
+  overflow-y: hidden; /* Removed scrollbars */
+}
+
+.side-menu.active {
+  left: 0;
+}
+
+.side-menu h2 {
+  margin-bottom: 20px;
+  text-align: center;
+  color: #f0f0f0;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.side-menu.active h2 {
+  opacity: 1;
+}
+
+.side-menu ul {
+  list-style: none;
+}
+
+.side-menu ul li {
+  margin-bottom: 10px;
+}
+
+.side-menu ul li a {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  color: #f0f0f0;
+  text-decoration: none;
+  border-radius: 5px;
+  transition: background 0.3s ease;
+  gap: 10px; /* Add space between icon and text */
+}
+
+.side-menu ul li a:hover {
+  background: rgba(100, 100, 100, 0.3);
+}
+
+/* Menu icon styling for main menu */
+.menu-icon-inline {
+  font-size: 18px;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Main content with grid - adjusted for fixed icon menu */
+.main-content {
+  flex: 1;
+  padding: 20px;
+  margin-left: 60px; /* Account for 60px fixed icon menu */
+  transition: margin-left 0.3s ease;
+}
+
+.main-content.menu-open {
+  margin-left: 310px; /* 60px icon menu + 250px main menu when expanded */
+}
+
+/* Sandbox-specific styles */
+.sandbox-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.sandbox-header h1 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+  color: #f0f0f0;
+}
+
+.sandbox-header p {
+  color: #b0b0b0;
+  font-size: 1.2rem;
+}
+
+.sandbox-content {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.sandbox-section {
+  background: rgba(30, 30, 30, 0.8);
+  padding: 20px;
+  border-radius: 10px;
+  border: 1px solid rgba(60, 60, 60, 0.5);
+}
+
+.sandbox-section h2 {
+  margin-bottom: 15px;
+  color: #c0c0ff;
+  font-size: 1.5rem;
+}
+
+.control-group {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.sandbox-btn {
+  padding: 12px 20px;
+  background: #2a4a2a; /* Darker green */
+  color: #f0f0f0; /* Light text */
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+
+.sandbox-btn:hover {
+  background: #3a5a3a; /* Lighter green on hover */
+  transform: translateY(-2px);
+}
+
+.param-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.param-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.param-control label {
+  min-width: 120px;
+  color: #f0f0f0;
+}
+
+.param-control input[type="range"] {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: #444;
+  outline: none;
+  -webkit-appearance: none;
+}
+
+.param-control input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #007bff;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.param-control input[type="range"]::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #007bff;
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.param-control span {
+  min-width: 30px;
+  text-align: center;
+  font-weight: bold;
+  color: #f0f0f0;
+}
+
+.test-results {
+  min-height: 100px;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 15px;
+  border-radius: 5px;
+  border: 1px solid rgba(100, 100, 100, 0.3);
+  color: #e0e0e0;
+  font-family: monospace;
+}
+
+.grid-2x2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 15px;
+  height: 300px;
+}
+
+.cell {
+  background: rgba(50, 50, 50, 0.7);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  border: 1px solid rgba(100, 100, 100, 0.3);
+  transition: all 0.3s ease;
+}
+
+.cell:hover {
+  background: rgba(70, 70, 70, 0.7);
+  transform: scale(1.02);
+}

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About - Game Instructions</title>
+  <link rel="preload" href="fnt/PIXY.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fnt/PIXY.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="fnt/PIXY.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="fnt/PIXY.otf" as="font" type="font/otf" crossorigin>
+  <link rel="stylesheet" href="styles/about.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>About the Game</h1>
+      <div style="margin-top: 10px;">
+        <a href="sandbox.html" style="color: #aaddff; text-decoration: none; font-size: 0.9rem;">→ Go to Sandbox</a>
+      </div>
+    </header>
+    
+    <main>
+      <section class="instructions">
+        <h2>How to Run the Game</h2>
+        
+        <div class="step">
+          <h3>Step 1: Install Dependencies</h3>
+          <p>Open your terminal in the project directory and run:</p>
+          <code>bun install</code>
+        </div>
+        
+        <div class="step">
+          <h3>Step 2: Start the Development Server</h3>
+          <p>Run the following command to start the development server:</p>
+          <code>bun run dev</code>
+          <p>The game will be accessible at <a href="http://localhost:3000" target="_blank">http://localhost:3000</a></p>
+        </div>
+        
+        <div class="step">
+          <h3>Step 3: Build for Production</h3>
+          <p>To create a production build, run:</p>
+          <code>bun run build</code>
+          <p>This will create a <code>dist</code> folder with the optimized files.</p>
+        </div>
+        
+        <div class="step">
+          <h3>Step 4: Preview Production Build</h3>
+          <p>To preview the production build locally, run:</p>
+          <code>bun run preview</code>
+        </div>
+      </section>
+      
+      <section class="features">
+        <h2>Game Features</h2>
+        <ul>
+          <li>Multi-language support (English and Russian)</li>
+          <li>Responsive design that works on different screen sizes</li>
+          <li>Interactive start screen with language switcher</li>
+          <li>Lab screen with side menu and 2x2 grid layout</li>
+          <li>Modern UI with smooth animations and transitions</li>
+        </ul>
+      </section>
+      
+      <section class="tech-stack">
+        <h2>Technology Stack</h2>
+        <ul>
+          <li><strong>Bun Runtime</strong> - Fast JavaScript runtime</li>
+          <li><strong>Vite Build Tool</strong> - Next-generation build tool for faster development</li>
+          <li><strong>Web Workers</strong> - For offloading heavy computations</li>
+          <li><strong>TypeScript</strong> - For type safety in development</li>
+          <li><strong>Modern CSS</strong> - Responsive design with advanced features</li>
+        </ul>
+      </section>
+    </main>
+    
+    <footer>
+      <p>Game developed with Bun, Vite, and TypeScript</p>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VYRUS v3 Tech Stack - Bun-Based</title>
+    <style>
+        body {
+            font-family: 'Courier New', monospace;
+            line-height: 1.6;
+            color: #c0c0c0;
+            background-color: #1a1a1a;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #2d2d2d;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+            border: 1px solid #444;
+        }
+        h1, h2, h3 {
+            color: #4dcc4d;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h1 {
+            font-size: 2.5em;
+            text-align: center;
+            margin-bottom: 30px;
+            color: #e74c3c;
+        }
+        h2 {
+            font-size: 1.8em;
+            margin-top: 30px;
+            color: #3498db;
+        }
+        h3 {
+            font-size: 1.4em;
+            color: #27ae60;
+        }
+        p {
+            margin: 15px 0;
+        }
+        ul, ol {
+            padding-left: 30px;
+        }
+        li {
+            margin: 10px 0;
+        }
+        .tech-section {
+            background: #3a3a3a;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #3498db;
+            border: 1px solid #555;
+        }
+        .component-box {
+            background: #333f4d;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #2980b9;
+            border: 1px solid #555;
+        }
+        .feature {
+            background: #2d3e2d;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #27ae60;
+            border: 1px solid #555;
+        }
+        .dependency {
+            background: #4d2d2d;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #e74c3c;
+            border: 1px solid #555;
+        }
+        .emoji {
+            font-size: 1.2em;
+        }
+        .code-block {
+            background: #1e1e1e;
+            color: #dcdccc;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            margin: 15px 0;
+            border: 1px solid #444;
+        }
+        .example {
+            background: #2a2a2a;
+            border-left: 4px solid #f39c12;
+            padding: 10px;
+            margin: 10px 0;
+            font-style: italic;
+            border: 1px solid #555;
+        }
+        .highlight {
+            background: #333;
+            padding: 2px 4px;
+            border-radius: 3px;
+            color: #f1c40f;
+        }
+        a {
+            color: #4dcc4d;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        strong {
+            color: #f1c40f;
+        }
+        .diagram {
+            text-align: center;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.4;
+            background: #222;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border: 1px solid #555;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>VYRUS v3 Tech Stack - Bun-Based Architecture</h1>
+        
+        <p>Welcome to the comprehensive technical documentation for the VYRUS v3 project. This guide details the technology stack, architecture, and implementation details designed for the Bun+Vite ecosystem.</p>
+        
+        <h2>Overview <span class="emoji">💻</span></h2>
+        <p>VYRUS v3 is a modern real-time strategy game built with performance and scalability in mind. The architecture leverages modern JavaScript tooling and runtime optimizations.</p>
+        
+        <div class="tech-section">
+            <h3>Core Runtime Stack</h3>
+            <ul>
+                <li><strong>Bun Runtime</strong> - Fast JavaScript runtime replacing Node.js</li>
+                <li><strong>Vite Build Tool</strong> - Next-generation build tool for faster development</li>
+                <li><strong>Web Workers</strong> - For offloading heavy computations</li>
+                <li><strong>TypeScript</strong> - For type safety in development</li>
+                <li><strong>Modern CSS</strong> - Responsive design with advanced features</li>
+            </ul>
+        </div>
+        
+        <h2>Runtime Environment</h2>
+        
+        <div class="component-box">
+            <h3>Bun Runtime</h3>
+            <p>Bun is a fast JavaScript runtime designed to be a drop-in replacement for Node.js. It provides:</p>
+            <ul>
+                <li>2-3x faster startup times compared to Node.js</li>
+                <li>Built-in bundler functionality</li>
+                <li>Native TypeScript support</li>
+                <li>Ecosystem compatibility with npm packages</li>
+                <li>Optimized for modern web applications</li>
+            </ul>
+            <p>Bun's performance benefits are especially noticeable in development environments where frequent restarts and hot reloading are common.</p>
+        </div>
+        
+        <div class="component-box">
+            <h3>Vite Build System</h3>
+            <p>Vite is a next-generation frontend build tool that provides:</p>
+            <ul>
+                <li>Near-instantaneous server start (ES modules over the network)</li>
+                <li>Fast Hot Module Replacement (HMR)</li>
+                <li>Optimized builds for production</li>
+                <li>Framework-agnostic approach</li>
+                <li>Plugin ecosystem for extended functionality</li>
+            </ul>
+            <p>Vite serves code over native ES modules during development, providing faster feedback loops compared to traditional bundlers.</p>
+        </div>
+        
+        <h2>Architecture Layers</h2>
+        
+        <div class="tech-section">
+            <h3>Frontend Layer</h3>
+            <ul>
+                <li><strong>HTML5</strong> - Semantic markup and Canvas API</li>
+                <li><strong>CSS3</strong> - Flexbox, Grid, Animations, Custom Properties</li>
+                <li><strong>JavaScript ES6+</strong> - Modern language features</li>
+                <li><strong>Canvas API</strong> - High-performance rendering</li>
+                <li><strong>Web Workers</strong> - Background processing</li>
+                <li><strong>Custom Components</strong> - Modular architecture</li>
+            </ul>
+        </div>
+        
+        <div class="tech-section">
+            <h3>Performance Layer</h3>
+            <ul>
+                <li><strong>Active Cells Manager</strong> - Optimized grid processing</li>
+                <li><strong>Calculation Cache</strong> - Performance optimization</li>
+                <li><strong>Visual Effects Manager</strong> - Optimized rendering</li>
+                <li><strong>Canvas-based Rendering</strong> - High-performance display</li>
+                <li><strong>Memory Management</strong> - Efficient data structures</li>
+            </ul>
+        </div>
+        
+        <h2>Technical Implementation</h2>
+        
+        <div class="feature">
+            <h3>Game Simulation Engine</h3>
+            <p>The core simulation uses several advanced techniques:</p>
+            <ul>
+                <li><strong>Packed Integer Grid Representation</strong> - Memory-efficient cell state storage</li>
+                <li><strong>Active Cells Algorithm</strong> - Only process relevant grid areas</li>
+                <li><strong>Parameterized Virus Mechanics</strong> - 10 adjustable parameters per virus</li>
+                <li><strong>Real-time Processing</strong> - Continuous simulation updates</li>
+                <li><strong>Collision Detection</strong> - Battle mechanics between viruses</li>
+            </ul>
+        </div>
+        
+        <div class="feature">
+            <h3>Visual Rendering System</h3>
+            <p>High-performance rendering using:</p>
+            <ul>
+                <li><strong>HTML5 Canvas</strong> - Direct pixel manipulation for grid rendering</li>
+                <li><strong>Dynamic Color Mapping</strong> - Real-time color based on cell properties</li>
+                <li><strong>Visual Effects Layer</strong> - Overlay canvas for effects</li>
+                <li><strong>Optimized Draw Cycles</strong> - Render only changed areas</li>
+                <li><strong>Effect Throttling</strong> - Performance management</li>
+            </ul>
+        </div>
+        
+        <h2>Build and Development Workflow</h2>
+        
+        <div class="component-box">
+            <h3>Development Commands</h3>
+            <p>Using Bun's command execution system:</p>
+            <div class="code-block">
+# Install dependencies
+bun install
+
+# Start development server
+bun run dev
+# or
+bunx vite
+
+# Build for production
+bun run build
+
+# Preview production build
+bun run preview
+            </div>
+        </div>
+        
+        <div class="diagram">
+┌─────────────────────────────────────────────────────────┐
+│                    VYRUS v3 ARCHITECTURE                │
+├─────────────────────────────────────────────────────────┤
+│  ┌─────────────┐    ┌─────────────┐    ┌─────────────┐  │
+│  │   Browser   │◄──►│    Bun      │◄──►│  Vite Dev   │  │
+│  │   Runtime   │    │   Runtime   │    │   Server    │  │
+│  └─────────────┘    └─────────────┘    └─────────────┘  │
+│         │                    │                    │      │
+│         ▼                    ▼                    ▼      │
+│  ┌─────────────┐    ┌─────────────┐    ┌─────────────┐  │
+│  │   Canvas    │    │  Active     │    │  Hot Module │  │
+│  │  Rendering  │    │  Cells      │    │ Replacement │  │
+│  │   Engine    │    │  Manager    │    │    (HMR)    │  │
+│  └─────────────┘    └─────────────┘    └─────────────┘  │
+│         │                    │                    │      │
+│         ▼                    ▼                    ▼      │
+│  ┌─────────────────────────────────────────────────────┐ │
+│  │                Game Simulation Core                 │ │
+│  │  ┌────────────────────────────────────────────────┐ │ │
+│  │  │          Viral Battle Mechanics               │ │ │
+│  │  │  • 10 Parameter System                        │ │ │
+│  │  │  • Latency & Burst Mechanics                  │ │ │
+│  │  │  • Toxin Payload & Host Range                 │ │ │
+│  │  │  • Performance Optimizations                 │ │ │
+│  │  └────────────────────────────────────────────────┘ │ │
+│  └─────────────────────────────────────────────────────┘ │
+└─────────────────────────────────────────────────────────┘
+        </div>
+        
+        <h2>Dependencies and Tools</h2>
+        
+        <div class="dependency">
+            <h3>Development Dependencies</h3>
+            <p>Standard web technologies with Bun optimization:</p>
+            <ul>
+                <li><strong>React</strong> - Component-based UI (via CDN in current implementation)</li>
+                <li><strong>Canvas API</strong> - High-performance rendering</li>
+                <li><strong>Web Workers</strong> - Background processing</li>
+                <li><strong>Modern CSS</strong> - Tailwind-inspired styling</li>
+                <li><strong>ES6+ Features</strong> - Modern JavaScript</li>
+                <li><strong>TypeScript</strong> - Optional type safety</li>
+            </ul>
+        </div>
+        
+        <div class="dependency">
+            <h3>Performance Dependencies</h3>
+            <ul>
+                <li><strong>Active Cells System</strong> - Reduce computational overhead</li>
+                <li><strong>Calculation Cache</strong> - Optimize repeated operations</li>
+                <li><strong>Effect Throttling</strong> - Manage visual performance</li>
+                <li><strong>Canvas Rendering</strong> - Optimize display performance</li>
+            </ul>
+        </div>
+        
+        <h2>Performance Optimizations</h2>
+        
+        <div class="feature">
+            <h3>Computational Optimizations</h3>
+            <ul>
+                <li><strong>Grid Compression</strong> - Packed integer representation</li>
+                <li><strong>Active Region Processing</strong> - Focus on relevant areas</li>
+                <li><strong>Calculation Caching</strong> - Avoid redundant operations</li>
+                <li><strong>Memory Pooling</strong> - Reuse objects to reduce garbage collection</li>
+                <li><strong>Fixed Timestep Simulation</strong> - Consistent game behavior</li>
+            </ul>
+        </div>
+        
+        <div class="feature">
+            <h3>Rendering Optimizations</h3>
+            <ul>
+                <li><strong>Canvas-based Rendering</strong> - Direct pixel manipulation</li>
+                <li><strong>Effect Throttling</strong> - Limit visual effects for performance</li>
+                <li><strong>Layered Rendering</strong> - Separate content and effects layers</li>
+                <li><strong>Optimized Draw Cycles</strong> - Only update changed areas</li>
+            </ul>
+        </div>
+        
+        <h2>Development Workflow</h2>
+        <p>The Bun+Vite stack provides an optimized development experience:</p>
+        
+        <ol>
+            <li><strong>Fast Startup</strong> - Bun's optimized startup time for Vite</li>
+            <li><strong>Hot Module Replacement</strong> - Instant updates without page reload</li>
+            <li><strong>Type Safety</strong> - TypeScript integration for error prevention</li>
+            <li><strong>Modern Development</strong> - ES modules and latest JavaScript features</li>
+            <li><strong>Production Optimization</strong> - Efficient builds with tree-shaking</li>
+        </ol>
+        
+        <h2>Deployment Strategy</h2>
+        
+        <div class="component-box">
+            <h3>Production Deployment</h3>
+            <p>VYRUS v3 can be deployed using:</p>
+            <ul>
+                <li><strong>Static File Hosting</strong> - Simple HTML/JS/CSS deployment</li>
+                <li><strong>CDN Distribution</strong> - Global content delivery</li>
+                <li><strong>Modern Web Servers</strong> - With proper MIME type configuration</li>
+                <li><strong>Containerization</strong> - Docker for consistent environments</li>
+            </ul>
+            <p>The Bun+Vite build process generates optimized, compressed assets suitable for CDN distribution.</p>
+        </div>
+        
+        <h2>Future Scalability</h2>
+        <p>The tech stack is designed to support future enhancements:</p>
+        <ul>
+            <li><strong>Multiplayer Support</strong> - Through WebSockets or WebRTC</li>
+            <li><strong>Advanced AI</strong> - For single-player modes</li>
+            <li><strong>Mobile Optimization</strong> - Responsive design and touch interfaces</li>
+            <li><strong>Data Persistence</strong> - Local storage or server-based</li>
+            <li><strong>Modding Support</strong> - Extensible architecture</li>
+        </ul>
+        
+        <div class="feature">
+            <h3>Key Benefits of Bun+Vite Stack</h3>
+            <ul>
+                <li><strong>Speed</strong> - Fast development iteration and build times</li>
+                <li><strong>Modern</strong> - Leverages latest web standards</li>
+                <li><strong>Efficient</strong> - Optimized for performance</li>
+                <li><strong>Developer Experience</strong> - Excellent tooling and feedback</li>
+                <li><strong>Compatibility</strong> - Works with existing npm ecosystem</li>
+            </ul>
+        </div>
+        
+        <p>VYRUS v3 represents a modern approach to web-based game development, leveraging the Bun+Vite stack to deliver high performance and excellent developer experience.</p>
+    </div>
+</body>
+</html>

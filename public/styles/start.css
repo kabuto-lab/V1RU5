@@ -1,0 +1,99 @@
+/* Font import for better cross-platform compatibility */
+@font-face {
+  font-family: 'PIXY';
+  src: url('../fnt/PIXY.ttf') format('truetype'),
+       url('../fnt/PIXY.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap; /* Improves loading performance */
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'PIXY', 'Courier New', 'Consolas', 'Monaco', monospace; /* Using PIXY font with comprehensive fallbacks */
+  background: #0d0d0d; /* Dark background */
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #f0f0f0; /* Light text */
+}
+
+.container {
+  width: 100%;
+  max-width: 800px;
+  text-align: center;
+}
+
+.screen {
+  padding: 2rem;
+  border-radius: 15px;
+  background: rgba(30, 30, 30, 0.9); /* Dark background */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+  border: 1px solid rgba(60, 60, 60, 0.5);
+}
+
+h1 {
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.7);
+  color: #f0f0f0; /* Light text */
+}
+
+.lang-switch {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.lang-btn {
+  padding: 0.5rem 1.5rem;
+  font-size: 1rem;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  background: #333; /* Darker background */
+  color: #f0f0f0; /* Light text */
+  transition: all 0.3s ease;
+}
+
+.lang-btn.active {
+  background: #556;
+  transform: scale(1.1);
+}
+
+.lang-btn:hover {
+  background: #444;
+}
+
+.start-btn-container {
+  margin-top: 2rem;
+}
+
+.start-btn {
+  padding: 1rem 3rem;
+  font-size: 1.5rem;
+  border: none;
+  border-radius: 50px;
+  background: #2a4a2a; /* Darker green */
+  color: #f0f0f0; /* Light text */
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+}
+
+.start-btn:hover {
+  background: #3a5a3a; /* Lighter green on hover */
+  transform: scale(1.05);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.6);
+}
+
+.start-btn:active {
+  transform: scale(0.98);
+}

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game Sandbox - Testing Grounds</title>
+  <link rel="stylesheet" href="styles/sandbox.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+  <link rel="preload" href="fnt/PIXY.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="fnt/PIXY.otf" as="font" type="font/otf" crossorigin>
+</head>
+<body>
+  <div class="container">
+    <!-- Burger menu button -->
+    <div class="burger-menu" id="burgerMenu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    
+    <!-- Fixed icon menu -->
+    <div class="fixed-icon-menu">
+      <a href="lab.html" class="menu-icon" title="Lab">
+        <i class="material-icons">science</i>
+      </a>
+      <a href="index.html" class="menu-icon" title="Start">
+        <i class="material-icons">home</i>
+      </a>
+      <a href="#" class="menu-icon" title="Settings">
+        <i class="material-icons">settings</i>
+      </a>
+    </div>
+    
+    <!-- Left side menu -->
+    <div class="side-menu" id="sideMenu">
+      <h2>Sandbox Menu</h2>
+      <ul>
+        <li><a href="index.html"><i class="material-icons menu-icon-inline">home</i><span>Start Screen</span></a></li>
+        <li><a href="lab.html"><i class="material-icons menu-icon-inline">science</i><span>Lab</span></a></li>
+        <li><a href="#"><i class="material-icons menu-icon-inline">code</i><span>Sandbox</span></a></li>
+        <li><a href="about.html"><i class="material-icons menu-icon-inline">info</i><span>About</span></a></li>
+        <li><a href="#"><i class="material-icons menu-icon-inline">settings</i><span>Settings</span></a></li>
+      </ul>
+    </div>
+    
+    <!-- Main content area -->
+    <div class="main-content" id="mainContent">
+      <div class="sandbox-header">
+        <h1>Game Mechanics Sandbox</h1>
+        <p>Testing environment for new game mechanics</p>
+      </div>
+      
+      <div class="sandbox-content">
+        <div class="sandbox-section">
+          <h2>Test Controls</h2>
+          <div class="control-group">
+            <button id="testBtn1" class="sandbox-btn">Test Mechanic 1</button>
+            <button id="testBtn2" class="sandbox-btn">Test Mechanic 2</button>
+            <button id="testBtn3" class="sandbox-btn">Test Mechanic 3</button>
+          </div>
+        </div>
+        
+        <div class="sandbox-section">
+          <h2>Parameter Tester</h2>
+          <div class="param-controls">
+            <div class="param-control">
+              <label for="param1">Parameter 1</label>
+              <input type="range" id="param1" min="0" max="10" value="5">
+              <span id="param1-value">5</span>
+            </div>
+            <div class="param-control">
+              <label for="param2">Parameter 2</label>
+              <input type="range" id="param2" min="0" max="10" value="5">
+              <span id="param2-value">5</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="sandbox-section">
+          <h2>Test Results</h2>
+          <div id="test-results" class="test-results">
+            <p>Results will appear here...</p>
+          </div>
+        </div>
+        
+        <div class="sandbox-section">
+          <h2>Game Simulation</h2>
+          <div class="simulation-area">
+            <div class="grid-2x2">
+              <div class="cell" id="cell-1">Player 1</div>
+              <div class="cell" id="cell-2">Player 2</div>
+              <div class="cell" id="cell-3">Player 3</div>
+              <div class="cell" id="cell-4">Player 4</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/sandbox.js"></script>
+</body>
+</html>

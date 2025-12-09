@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VYRUS v3 Retro Gameplay Documentation</title>
+    <style>
+        body {
+            font-family: 'Courier New', monospace;
+            line-height: 1.6;
+            color: #c0c0c0;
+            background-color: #1a1a1a;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #2d2d2d;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+            border: 1px solid #444;
+        }
+        h1, h2, h3 {
+            color: #4dcc4d;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h1 {
+            font-size: 2.5em;
+            text-align: center;
+            margin-bottom: 30px;
+            color: #e74c3c;
+        }
+        h2 {
+            font-size: 1.8em;
+            margin-top: 30px;
+            color: #3498db;
+        }
+        h3 {
+            font-size: 1.4em;
+            color: #27ae60;
+        }
+        p {
+            margin: 15px 0;
+        }
+        ul, ol {
+            padding-left: 30px;
+        }
+        li {
+            margin: 10px 0;
+        }
+        .parameter-section {
+            background: #3a3a3a;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #3498db;
+            border: 1px solid #555;
+        }
+        .mechanic-box {
+            background: #333f4d;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #2980b9;
+            border: 1px solid #555;
+        }
+        .tip {
+            background: #2d3e2d;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #27ae60;
+            border: 1px solid #555;
+        }
+        .warning {
+            background: #4d2d2d;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #e74c3c;
+            border: 1px solid #555;
+        }
+        .emoji {
+            font-size: 1.2em;
+        }
+        .code-block {
+            background: #1e1e1e;
+            color: #dcdccc;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            margin: 15px 0;
+            border: 1px solid #444;
+        }
+        .example {
+            background: #2a2a2a;
+            border-left: 4px solid #f39c12;
+            padding: 10px;
+            margin: 10px 0;
+            font-style: italic;
+            border: 1px solid #555;
+        }
+        .pro-tips {
+            background: #3d3d2f;
+            border: 1px solid #aa9966;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        a {
+            color: #4dcc4d;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        strong {
+            color: #f1c40f;
+        }
+        hr {
+            border: 0;
+            height: 1px;
+            background: #444;
+            margin: 20px 0;
+        }
+        .highlight {
+            background: #333;
+            padding: 2px 4px;
+            border-radius: 3px;
+            color: #f1c40f;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>VYRUS v3 Retro Gameplay Documentation</h1>
+
+        <p>Welcome to the comprehensive documentation for the VYRUS v3 retro variant! This guide will walk you through all game mechanics, strategies, and tips to become a master virologist.</p>
+
+        <h2>Game Overview <span class="emoji">🦠</span></h2>
+        <p>VYRUS is a real-time strategy game where up to 4 players compete as different virus strains for control of a cellular grid. The goal is to dominate 75% of the grid to win the game.</p>
+
+        <div class="mechanic-box">
+            <h3>Core Concept</h3>
+            <p>Each player controls a unique virus with 10 adjustable parameters that determine its behavior. Players start in the corners of the grid and spread outward, competing for territory against other viruses.</p>
+        </div>
+
+        <h2>Getting Started</h2>
+        <ol>
+            <li>Open the game by navigating to <span class="highlight">index.html</span> in your browser</li>
+            <li>Click the "PRESS START" button to reach the configuration screen</li>
+            <li>Adjust your virus parameters using the sliders (each parameter has 0-10 points)</li>
+            <li>Ensure all players click "Ready" (or use "Set All Players Ready" for instant setup)</li>
+            <li>Click "START BATTLE" to begin the simulation</li>
+            <li>Watch as your virus competes against others in real-time</li>
+            <li>Victory is achieved when one virus controls 75% of the grid</li>
+        </ol>
+
+        <h2>Virus Parameters Explained</h2>
+        <p>Each virus has 10 parameters that you can adjust using 10 total points. Each parameter affects different aspects of your virus's behavior:</p>
+
+        <div class="parameter-section">
+            <h3>🧬 Mutation</h3>
+            <p><strong>Effect:</strong> Adaptation & takeover resistance</p>
+            <p><strong>How it works:</strong> Higher mutation rates help your virus adapt to changing conditions and resist takeover attempts by rival viruses. It also increases initial growth when colonizing empty cells.</p>
+            <p><strong>Strategy:</strong> Essential for survival in contested areas and for successful colonization of new territories.</p>
+        </div>
+
+        <div class="parameter-section">
+            <h3>⚔️ Aggression</h3>
+            <p><strong>Effect:</strong> Spread chance & offensive power</p>
+            <p><strong>How it works:</strong> Determines how aggressively your virus spreads and attacks rival strains. Higher aggression increases spread chance and offensive capabilities during battles.</p>
+            <p><strong>Strategy:</strong> Critical for expansion, but balance with defensive parameters to avoid being easy to counter.</p>
+        </div>
+
+        <div class="parameter-section">
+            <h3>🛡️ Defense</h3>
+            <p><strong>Effect:</strong> Territory stability</p>
+            <p><strong>How it works:</strong> Strengthens your virus's defenses, making it harder for rivals to conquer your occupied territory. Works in conjunction with mutation for resistance.</p>
+            <p><strong>Strategy:</strong> Important for holding territory, especially when facing aggressive opponents.</p>
+        </div>
+
+        <div class="parameter-section">
+            <h3>⚡ Energy</h3>
+            <p><strong>Effect:</strong> Base growth rate</p>
+            <p><strong>How it works:</strong> Fundamental rate at which your virus replicates and grows within occupied cells. Higher energy means faster base growth.</p>
+            <p><strong>Strategy:</strong> Provides the foundation for all other mechanics. Essential for competitive viability.</p>
+        </div>
+
+        <div class="parameter-section">
+            <h3>🕵️‍♂️ Stealth</h3>
+            <p><strong>Effect:</strong> Evade detection & boost latency</p>
+            <p><strong>How it works:</strong> Allows your virus to remain hidden and can improve latency effectiveness. Also increases initial growth when taking empty cells.</p>
+            <p><strong>Strategy:</strong> Useful for surprise attacks and defensive positioning.</p>
+        </div>
+
+        <div class="parameter-section">
+            <h3>💥 Burst Size</h3>
+            <p><strong>Effect:</strong> Explosive replication (0–10; high = risky)</p>
+            <p><strong>How it works:</strong> Amount of offspring produced in a single replication burst. Higher values cause explosive spread but carry risk of cell death.</p>
+            <p><strong>Strategy:</strong> High-risk, high-reward. Can break stalemates but may weaken core territories.</p>
+        </div>
+
+        <div class="parameter-section">
+            <h3>🌐 Host Range</h3>
+            <p><strong>Effect:</strong> Versatility (penalizes per-cell efficiency)</p>
+            <p><strong>How it works:</strong> Number of different host types the virus can infect, but reduces per-cell efficiency. Affects growth calculations.</p>
+            <p><strong>Strategy:</strong> Good for diverse environments but reduces individual cell performance.</p>
+        </div>
+
+        <div class="parameter-section">
+            <h3>⏳ Latency</h3>
+            <p><strong>Effect:</strong> Dormancy survival mechanic</p>
+            <p><strong>How it works:</strong> Allows your virus to go dormant under attack and awaken later. Higher latency means longer survival in dormant state.</p>
+            <p><strong>Strategy:</strong> Excellent for defensive play and creating sleeper agents behind enemy lines.</p>
+        </div>
+
+        <div class="parameter-section">
+            <h3>🎯 Hijack Efficiency</h3>
+            <p><strong>Effect:</strong> Intracellular replication speed</p>
+            <p><strong>How it works:</strong> How effectively your virus takes over host cell machinery, increasing growth rate.</p>
+            <p><strong>Strategy:</strong> Amplifies energy's effect, making it a powerful combo parameter.</p>
+        </div>
+
+        <div class="parameter-section">
+            <h3>☣️ Toxin Payload</h3>
+            <p><strong>Effect:</strong> Direct damage to rivals in contested cells</p>
+            <p><strong>How it works:</strong> Harm dealt to competing viruses in shared territories. Causes direct damage during battles.</p>
+            <p><strong>Strategy:</strong> Devastating against concentrated enemy territories. Synergizes well with latency.</p>
+        </div>
+
+        <h2>Game Mechanics in Detail</h2>
+
+        <div class="mechanic-box">
+            <h3>Growth Phase</h3>
+            <p>During each simulation step, occupied cells grow toward their maximum capacity based on:</p>
+            <ul>
+                <li><strong>Energy:</strong> Provides base growth rate</li>
+                <li><strong>Hijack Efficiency:</strong> Amplifies growth (Energy + 4) / 12 * (1 + Hijack/15)</li>
+                <li><strong>Host Range:</strong> Reduces efficiency (multiplied by 1 - HostRange/30)</li>
+            </ul>
+            <p>Cells grow until they reach 100% capacity, which triggers burst mechanics if Burst Size is > 0.</p>
+        </div>
+
+        <div class="mechanic-box">
+            <h3>Spread Mechanics</h3>
+            <p>Your virus attempts to spread to adjacent empty cells with probability based on:</p>
+            <ul>
+                <li><strong>Aggression:</strong> Primary factor for spread chance</li>
+                <li><strong>Stealth:</strong> Secondary factor affecting spread</li>
+                <li><strong>Base Spread Chance:</strong> (Aggression + Stealth + 4) / 18, further multiplied by 0.75</li>
+            </ul>
+            <p>Successful spread creates a new cell with initial growth of: 25 + Mutation*2 + Stealth</p>
+        </div>
+
+        <div class="mechanic-box">
+            <h3>Battle Mechanics</h3>
+            <p>When your virus encounters a rival in an adjacent cell, a battle commences:</p>
+            <ul>
+                <li><strong>Your Power:</strong> (Aggression + Mutation + ToxinPayload*0.7) * (CellGrowth/100) * (1 + Stealth/20)</li>
+                <li><strong>Rival Defense:</strong> (Defense + Mutation + Latency*0.5) * (RivalGrowth/100) * (0.9 + RivalStealth/30)</li>
+                <li>Battle occurs with probability based on spread chance (60% of base)</li>
+                <li>Winning spreads your virus with growth of: min(100, RivalGrowth + 5 + Mutation)</li>
+            </ul>
+        </div>
+
+        <div class="mechanic-box">
+            <h3>Burst Mechanics</h3>
+            <p>When a cell reaches 95% growth and has Burst Size > 0, it attempts explosive spread:</p>
+            <ul>
+                <li>Targets up to <strong>Burst Size</strong> adjacent empty or rival-occupied cells</li>
+                <li>Success probability: 70% for each target</li>
+                <li>Failure risk: If Burst Size > 7, 30% chance of cell death (growth becomes 0)</li>
+                <li>Surviving burst cells have reduced growth: max(20, currentGrowth-40)</li>
+            </ul>
+        </div>
+
+        <div class="mechanic-box">
+            <h3>Latency System</h3>
+            <p>Virus cells can enter dormant state:</p>
+            <ul>
+                <li>Triggered when under attack or when growth drops too low</li>
+                <li>Chances of awakening: (Latency + 2) / 50 per step (when growth > 20)</li>
+                <li>Upon awakening: Growth increases by 15 + Latency*2</li>
+                <li>Can be triggered by toxin damage if RivalLatency > 0 (15% chance)</li>
+            </ul>
+        </div>
+
+        <div class="mechanic-box">
+            <h3>Toxin Payload Effects</h3>
+            <p>Direct competitive damage:</p>
+            <ul>
+                <li>When attacking, deals damage to rivals: ToxinPayload * 0.3 * (AttackerGrowth/100)</li>
+                <li>Can push rival cells below 30% growth</li>
+                <li>At very low growth, rivals may enter latency (if Latency > 0)</li>
+                <li>Works even when not winning the battle</li>
+            </ul>
+        </div>
+
+        <h2>Advanced Strategies</h2>
+
+        <div class="pro-tips">
+            <h3>Synergistic Combinations</h3>
+            <ul>
+                <li><strong>Energy + Hijack Efficiency:</strong> Massive growth amplification</li>
+                <li><strong>Latency + Toxin Payload:</strong> Sleeper sabotage agents</li>
+                <li><strong>Aggression + Stealth:</strong> Surprising offensive with high spread</li>
+                <li><strong>Defense + Mutation:</strong> Resilient territories</li>
+                <li><strong>Energy + Burst Size:</strong> Rapid expansion (high risk)</li>
+            </ul>
+        </div>
+
+        <div class="tip">
+            <h3>Tips for New Players</h3>
+            <ul>
+                <li>Start with balanced builds: Energy(3), Aggression(2), Defense(2), Mutation(1), other parameters(2 split)</li>
+                <li>Don't put all points in one parameter - diversity wins</li>
+                <li>Watch for battle visual effects (red flashes = aggression, blue = defense)</li>
+                <li>Empty territory is easier to take than contested territory</li>
+                <li>High territory percentage doesn't guarantee victory if inefficient</li>
+            </ul>
+        </div>
+
+        <div class="tip">
+            <h3>Advanced Tactics</h3>
+            <ul>
+                <li><strong>Latency Saboteur:</strong> High Latency + Toxin Payload to create sleeper cells that activate later</li>
+                <li><strong>Firewall Strategy:</strong> High Defense + Mutation to create impassable barriers</li>
+                <li><strong>Explosive Rush:</strong> High Energy + Hijack + Burst Size for early aggression</li>
+                <li><strong>Efficiency Build:</strong> High Energy + Hijack + low Host Range for maximum efficiency</li>
+                <li><strong>Adaptive Mix:</strong> High Mutation + balanced other stats for flexibility</li>
+            </ul>
+        </div>
+
+        <h2>Visual Effects Guide</h2>
+        <p>The game provides visual feedback for different events:</p>
+        <ul>
+            <li><strong>Red Flash:</strong> Aggression in battle</li>
+            <li><strong>Blue Border:</strong> Defense action</li>
+            <li><strong>Green Pulsing:</strong> Active growth</li>
+            <li><strong>Rainbow Circle:</strong> Mutation effect</li>
+            <li><strong>Orange Explosion:</strong> Burst mechanic</li>
+            <li><strong>Purple Gradient:</strong> Host Range effect</li>
+            <li><strong>Indigo Pulsing:</strong> Latency effect</li>
+            <li><strong>Emerald Circle:</strong> Hijack Efficiency</li>
+            <li><strong>Fuchsia Dot:</strong> Toxin Payload in action</li>
+            <li><strong>Gray Fade:</strong> Stealth effect</li>
+        </ul>
+
+        <h2>Troubleshooting</h2>
+        <div class="warning">
+            <h3>Common Issues</h3>
+            <ul>
+                <li><strong>Game not loading:</strong> Check if all game files are in the same directory</li>
+                <li><strong>Slow performance:</strong> The simulation is complex; performance depends on number of active cells</li>
+                <li><strong>Parameters not updating:</strong> Ensure total points don't exceed 10 per player</li>
+                <li><strong>Game freezes:</strong> Try refreshing the page; ensure browser supports modern canvas features</li>
+            </ul>
+        </div>
+
+        <h2>Victory Conditions</h2>
+        <p>A player wins by controlling 75% of the total grid territory. The game ends immediately when this threshold is reached, and the dominant player is declared the winner.</p>
+
+        <h2>Game Balance Notes</h2>
+        <p>The game is designed with balanced mechanics where no single parameter dominates. Success requires understanding parameter interactions and adapting to opponents' strategies. The AI-free system allows for pure strategic competition between players.</p>
+
+        <h2>Performance Optimization</h2>
+        <p>The game uses several optimization techniques:</p>
+        <ul>
+            <li><strong>Active Cells System:</strong> Only processes cells that have changed or are adjacent to active cells</li>
+            <li><strong>Calculation Caching:</strong> Stores frequently computed values to reduce redundant calculations</li>
+            <li><strong>Visual Effects Limiting:</strong> Caps the number of active visual effects to maintain performance</li>
+            <li><strong>Canvas Rendering:</strong> Uses efficient canvas drawing instead of individual DOM elements</li>
+        </ul>
+
+        <div class="tip">
+            <h3>Pro Tips Summary</h3>
+            <p>Remember: Strategy > Power. A well-balanced virus with thoughtful parameter distribution typically outperforms a single-high-stat virus. Pay attention to parameter synergies, and adapt your strategy based on your opponents' builds. The most successful players understand both their own virus's strengths and how to exploit their rivals' weaknesses.</p>
+        </div>
+
+        <p>Enjoy the game! The battlefield awaits your strategic command.</p>
+    </div>
+</body>
+</html>

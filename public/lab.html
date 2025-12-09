@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab Screen</title>
+  <link rel="preload" href="fnt/PIXY.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fnt/PIXY.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="fnt/PIXY.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="fnt/PIXY.otf" as="font" type="font/otf" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+  <link rel="stylesheet" href="styles/lab.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Burger menu button -->
+    <div class="burger-menu" id="burgerMenu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <!-- Fixed icon menu -->
+    <div class="fixed-icon-menu">
+      <a href="#" class="menu-icon" title="Players">
+        <i class="material-icons">people</i>
+      </a>
+      <a href="#" class="menu-icon" title="Settings">
+        <i class="material-icons">settings</i>
+      </a>
+      <a href="about.html" class="menu-icon" title="About">
+        <i class="material-icons">info</i>
+      </a>
+    </div>
+
+    <!-- Left side menu -->
+    <div class="side-menu" id="sideMenu">
+      <h2 data-i18n="menu">Menu</h2>
+      <ul>
+        <li><a href="index.html"><i class="material-icons menu-icon-inline">home</i><span>Start Screen</span></a></li>
+        <li><a href="#"><i class="material-icons menu-icon-inline">people</i><span>Players</span></a></li>
+        <li><a href="#"><i class="material-icons menu-icon-inline">build</i><span>Option 2</span></a></li>
+        <li><a href="#"><i class="material-icons menu-icon-inline">list</i><span>Option 3</span></a></li>
+        <li><a href="#"><i class="material-icons menu-icon-inline">settings</i><span>Settings</span></a></li>
+        <li><a href="sandbox.html"><i class="material-icons menu-icon-inline">code</i><span>Sandbox</span></a></li>
+      </ul>
+      <div class="sidebar-buttons">
+        <button id="startBattleSidebarBtn" class="sidebar-btn">
+          <i class="material-icons menu-icon-inline">play_arrow</i>
+          <span>🚀 Начать битву</span>
+        </button>
+        <button id="testBattleBtn" class="sidebar-btn">
+          <i class="material-icons menu-icon-inline">auto_awesome</i>
+          <span>Test Battle</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main content area with 2x2 grid -->
+    <div class="main-content">
+      <div class="grid-container">
+        <div class="grid-item" id="grid-item-1">
+          <div class="player-header">
+            <h3>Player 1</h3>
+            <div class="player-controls">
+              <div class="dice-icon" title="Randomize parameters">🎲</div>
+              <div class="ready-switch">
+                <label class="switch">
+                  <input type="checkbox" id="ready-1">
+                  <span class="slider-round"></span>
+                </label>
+                <span class="ready-label">Ready</span>
+              </div>
+            </div>
+          </div>
+          <div class="sliders-container">
+            <div class="slider-item mutation">
+              <div class="param-header">
+                <div class="emoji">🧬
+                  <div class="tooltip">Effect: Adaptation & takeover resistance<br>How it works: Higher mutation rates help your virus adapt to changing conditions and resist takeover attempts by rival viruses. It also increases initial growth when colonizing empty cells.<br>Strategy: Essential for survival in contested areas and for successful colonization of new territories.</div>
+                </div>
+                <div class="param-text">Mutation</div>
+              </div>
+              <div class="slider-container">
+                <input type="range" min="0" max="10" value="0" class="slider" id="mutation-1">
+                <div class="value-display" id="mutation-value-1">0</div>
+              </div>
+            </div>
+
+            <div class="slider-item aggression">
+              <div class="param-header">
+                <div class="emoji">⚔️
+                  <div class="tooltip">Effect: Spread chance & offensive power<br>How it works: Determines how aggressively your virus spreads and attacks rival strains. Higher aggression increases spread chance and offensive capabilities during battles.<br>Strategy: Critical for expansion, but balance with defensive parameters to avoid being easy to counter.</div>
+                </div>
+                <div class="param-text">Aggression</div>
+              </div>
+              <div class="slider-container">
+                <input type="range" min="0" max="10" value="5" class="slider" id="aggression-1">
+                <div class="value-display" id="aggression-value-1">5</div>
+              </div>
+            </div>
+
+            <div class="slider-item defense">
+              <div class="param-header">
+                <div class="emoji">🛡️
+                  <div class="tooltip">Effect: Territory stability<br>How it works: Strengthens your virus's defenses, making it harder for rivals to conquer your occupied territory. Works in conjunction with mutation for resistance.<br>Strategy: Important for holding territory, especially when facing aggressive opponents.</div>
+                </div>
+                <div class="param-text">Defense</div>
+              </div>
+              <div class="slider-container">
+                <input type="range" min="0" max="10" value="5" class="slider" id="defense-1">
+                <div class="value-display" id="defense-value-1">5</div>
+              </div>
+            </div>
+
+            <div class="slider-item energy">
+              <div class="param-header">
+                <div class="emoji">⚡
+                  <div class="tooltip">Effect: Base growth rate<br>How it works: Fundamental rate at which your virus replicates and grows within occupied cells. Higher energy means faster base growth.<br>Strategy: Provides the foundation for all other mechanics. Essential for competitive viability.</div>
+                </div>
+                <div class="param-text">Energy</div>
+              </div>
+              <div class="slider-container">
+                <input type="range" min="0" max="10" value="5" class="slider" id="energy-1">
+                <div class="value-display" id="energy-value-1">5</div>
+              </div>
+            </div>
+
+            <div class="slider-item stealth">
+              <div class="param-header">
+                <div class="emoji">🕵️‍♂️
+                  <div class="tooltip">Effect: Evade detection & boost latency<br>How it works: Allows your virus to remain hidden and can improve latency effectiveness. Also increases initial growth when taking empty cells.<br>Strategy: Useful for surprise attacks and defensive positioning.</div>
+                </div>
+                <div class="param-text">Stealth</div>
+              </div>
+              <div class="slider-container">
+                <input type="range" min="0" max="10" value="5" class="slider" id="stealth-1">
+                <div class="value-display" id="stealth-value-1">5</div>
+              </div>
+            </div>
+
+            <div class="slider-item burst">
+              <div class="param-header">
+                <div class="emoji">💥
+                  <div class="tooltip">Effect: Explosive replication (0–10; high = risky)<br>How it works: Amount of offspring produced in a single replication burst. Higher values cause explosive spread but carry risk of cell death.<br>Strategy: High-risk, high-reward. Can break stalemates but may weaken core territories.</div>
+                </div>
+                <div class="param-text">Burst Size</div>
+              </div>
+              <div class="slider-container">
+                <input type="range" min="0" max="10" value="5" class="slider" id="burst-1">
+                <div class="value-display" id="burst-value-1">5</div>
+              </div>
+            </div>
+
+            <div class="slider-item host">
+              <div class="param-header">
+                <div class="emoji">🌐
+                  <div class="tooltip">Effect: Versatility (penalizes per-cell efficiency)<br>How it works: Number of different host types the virus can infect, but reduces per-cell efficiency. Affects growth calculations.<br>Strategy: Good for diverse environments but reduces individual cell performance.</div>
+                </div>
+                <div class="param-text">Host Range</div>
+              </div>
+              <div class="slider-container">
+                <input type="range" min="0" max="10" value="5" class="slider" id="host-1">
+                <div class="value-display" id="host-value-1">5</div>
+              </div>
+            </div>
+
+            <div class="slider-item latency">
+              <div class="param-header">
+                <div class="emoji">⏳
+                  <div class="tooltip">Effect: Dormancy survival mechanic<br>How it works: Allows your virus to go dormant under attack and awaken later. Higher latency means longer survival in dormant state.<br>Strategy: Excellent for defensive play and creating sleeper agents behind enemy lines.</div>
+                </div>
+                <div class="param-text">Latency</div>
+              </div>
+              <div class="slider-container">
+                <input type="range" min="0" max="10" value="5" class="slider" id="latency-1">
+                <div class="value-display" id="latency-value-1">5</div>
+              </div>
+            </div>
+
+            <div class="slider-item hijack">
+              <div class="param-header">
+                <div class="emoji">🎯
+                  <div class="tooltip">Effect: Intracellular replication speed<br>How it works: How effectively your virus takes over host cell machinery, increasing growth rate.<br>Strategy: Amplifies energy's effect, making it a powerful combo parameter.</div>
+                </div>
+                <div class="param-text">Hijack Efficiency</div>
+              </div>
+              <div class="slider-container">
+                <input type="range" min="0" max="10" value="5" class="slider" id="hijack-1">
+                <div class="value-display" id="hijack-value-1">5</div>
+              </div>
+            </div>
+
+            <div class="slider-item toxin">
+              <div class="param-header">
+                <div class="emoji">☣️
+                  <div class="tooltip">Effect: Direct damage to rivals in contested cells<br>How it works: Harm dealt to competing viruses in shared territories. Causes direct damage during battles.<br>Strategy: Devastating against concentrated enemy territories. Synergizes well with latency.</div>
+                </div>
+                <div class="param-text">Toxin Payload</div>
+              </div>
+              <div class="slider-container">
+                <input type="range" min="0" max="10" value="5" class="slider" id="toxin-1">
+                <div class="value-display" id="toxin-value-1">5</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-item" id="grid-item-2">
+          <div class="player-header">
+            <h3>Player 2</h3>
+            <div class="player-controls">
+              <div class="dice-icon" title="Randomize parameters">🎲</div>
+              <div class="ready-switch">
+                <label class="switch">
+                  <input type="checkbox" id="ready-2">
+                  <span class="slider-round"></span>
+                </label>
+                <span class="ready-label">Ready</span>
+              </div>
+            </div>
+          </div>
+          <div class="sliders-container">
+            <div class="slider-item mutation">
+              <div class="param-header">
+                <div class="emoji">🧬
+                  <div class="tooltip">Effect: Adaptation & takeover resistance<br>How it works: Higher mutation rates help your virus adapt to changing conditions and resist takeover attempts by rival viruses. It also increases initial growth when colonizing empty cells.<br>Strategy: Essential for survival in contested areas and for successful colonization of new territories.</div>
+                </div>
+                <div class="param-text">Mutation</div>
+              </div>
+              <div class="slider-container">
+                <input type="range" min="0" max="10" value="0" class="slider" id="mutation-2">
+                <div class="value-display" id="mutation-value-2">0</div>
+              </div>
+            </div>
+
+            <div class="slider-item aggression">
+              <div class="param-header">
+                <div class="emoji">⚔️
+                  <div class="tooltip">Effect: Spread chance & offensive power<br>How it works: Determines how aggressively your virus spreads and attacks rival strains. Higher aggression increases spread chance and offensive capabilities during battles.<br>Strategy: Critical for expansion, but balance with defensive parameters to avoid being easy to counter.</div>
+                </div>
+                <div class="param-text">Aggression</div>
+              </div>
+              <div class="slider-container">
+                <input type="range" min="0" max="10" value="0" class="slider" id="aggression-2">
+                <div class="value-display" id="aggression-value-2">0</div>
+              </div>
+            </div>
+
+            <div class="slider-item defense">
+              <div class="param-header">
+                <div class="emoji">🛡️
+                  <div class="tooltip">Effect: Territory stability<br>How it works: Strengthens your virus's defenses, making it harder for rivals to conquer your occupied territory. Works in conjunction with mutation for resistance.<br>Strategy: Important for holding territory, especially when facing aggressive opponents.</div>
+                </div>
+                <div class="param-text">Defense</div>
+              </div>
+              <div class="slider-container">
+                <input type="range" min="0" max="10" value="0" class="slider" id="defense-2">
+                <div class="value-display" id="defense-value-2">0</div>
+              </div>
+            </div>
+
+            <div class="slider-item energy">
+              <div class="param-header">
+                <div class="emoji">⚡
+                  <div class="tooltip">Effect: Base growth rate<br>How it works: Fundamental rate at which your virus replicates and grows within occupied cells. Higher energy means faster base growth.<br>Strategy: Provides the foundation for all other mechanics. Essential for competitive viability.</div>
+                </div>
+                <div class="param-text">Energy</div>
+              </div>
+              <div class="slider-container">
+                <input type="range" min="0" max="10" value="0" class="slider" id="energy-2">
+                <div class="value-display" id="energy-value-2">0</div>
+              </div>
+            </div>
+
+            <div class="slider-item stealth">
+              <div class="param-header">
+                <div class="emoji">🕵️‍♂️
+                  <div class="tooltip">Effect: Evade detection & boost latency<br>How it works: Allows your virus to remain hidden and can improve latency effectiveness. Also increases initial growth when taking empty cells.<br>Strategy: Useful for surprise attacks and defensive positioning.</div>
+                </div>
+                <div class="param-text">Stealth</div>
+              </div>
+              <div class="slider-container">
+                <input type="range" min="0" max="10" value="0" class="slider" id="stealth-2">
+                <div class="value-display" id="stealth-value-2">0</div>
+              </div>
+            </div>
+
+            <div class="slider-item burst">
+              <div class="param-header">
+                <div class="emoji">💥
+                  <div class="tooltip">Effect: Explosive replication (0–10; high = risky)<br>How it works: Amount of offspring produced in a single replication burst. Higher values cause explosive spread but carry risk of cell death.<br>Strategy: High-risk, high-reward. Can break stalemates but may weaken core territories.</div>
+                </div>
+                <div class="param-text">Burst Size</div>
+              </div>
+              <div class="slider-container">
+                <input type="range" min="0" max="10" value="0" class="slider" id="burst-2">
+                <div class="value-display" id="burst-value-2">0</div>
+              </div>
+            </div>
+
+            <div class="slider-item host">
+              <div class="param-header">
+                <div class="emoji">🌐
+                  <div class="tooltip">Effect: Versatility (penalizes per-cell efficiency)<br>How it works: Number of different host types the virus can infect, but reduces per-cell efficiency. Affects growth calculations.<br>Strategy: Good for diverse environments but reduces individual cell performance.</div>
+                </div>
+                <div class="param-text">Host Range</div>
+              </div>
+              <div class="slider-container">
+                <input type="range" min="0" max="10" value="0" class="slider" id="host-2">
+                <div class="value-display" id="host-value-2">0</div>
+              </div>
+            </div>
+
+            <div class="slider-item latency">
+              <div class="param-header">
+                <div class="emoji">⏳
+                  <div class="tooltip">Effect: Dormancy survival mechanic<br>How it works: Allows your virus to go dormant under attack and awaken later. Higher latency means longer survival in dormant state.<br>Strategy: Excellent for defensive play and creating sleeper agents behind enemy lines.</div>
+                </div>
+                <div class="param-text">Latency</div>
+              </div>
+              <div class="slider-container">
+                <input type="range" min="0" max="10" value="0" class="slider" id="latency-2">
+                <div class="value-display" id="latency-value-2">0</div>
+              </div>
+            </div>
+
+            <div class="slider-item hijack">
+              <div class="param-header">
+                <div class="emoji">🎯
+                  <div class="tooltip">Effect: Intracellular replication speed<br>How it works: How effectively your virus takes over host cell machinery, increasing growth rate.<br>Strategy: Amplifies energy's effect, making it a powerful combo parameter.</div>
+                </div>
+                <div class="param-text">Hijack Efficiency</div>
+              </div>
+              <div class="slider-container">
+                <input type="range" min="0" max="10" value="0" class="slider" id="hijack-2">
+                <div class="value-display" id="hijack-value-2">0</div>
+              </div>
+            </div>
+
+            <div class="slider-item toxin">
+              <div class="param-header">
+                <div class="emoji">☣️
+                  <div class="tooltip">Effect: Direct damage to rivals in contested cells<br>How it works: Harm dealt to competing viruses in shared territories. Causes direct damage during battles.<br>Strategy: Devastating against concentrated enemy territories. Synergizes well with latency.</div>
+                </div>
+                <div class="param-text">Toxin Payload</div>
+              </div>
+              <div class="slider-container">
+                <input type="range" min="0" max="10" value="0" class="slider" id="toxin-2">
+                <div class="value-display" id="toxin-value-2">0</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-item" id="grid-item-3">
+          <div class="player-header">
+            <h3>Player 3</h3>
+            <div class="player-controls">
+              <div class="dice-icon" title="Randomize parameters">🎲</div>
+              <div class="ready-switch">
+                <label class="switch">
+                  <input type="checkbox" id="ready-3">
+                  <span class="slider-round"></span>
+                </label>
+                <span class="ready-label">Ready</span>
+              </div>
+            </div>
+          </div>
+          <div class="sliders-container">
+            <div class="slider-item mutation">
+              <div class="param-header">
+                <div class="emoji">🧬
+                  <div class="tooltip">Effect: Adaptation & takeover resistance<br>How it works: Higher mutation rates help your virus adapt to changing conditions and resist takeover attempts by rival viruses. It also increases initial growth when colonizing empty cells.<br>Strategy: Essential for survival in contested areas and for successful colonization of new territories.</div>
+                </div>
+                <div class="param-text">Mutation</div>
+              </div>
+              <div class="slider-container">
+                <input type="range" min="0" max="10" value="0" class="slider" id="mutation-3">
+                <div class="value-display" id="mutation-value-3">0</div>
+              </div>
+            </div>
+
+            <div class="slider-item aggression">
+              <div class="param-header">
+                <div class="emoji">⚔️
+                  <div class="tooltip">Effect: Spread chance & offensive power<br>How it works: Determines how aggressively your virus spreads and attacks rival strains. Higher aggression increases spread chance and offensive capabilities during battles.<br>Strategy: Critical for expansion, but balance with defensive parameters to avoid being easy to counter.</div>
+                </div>
+                <div class="param-text">Aggression</div>
+              </div>
+              <div class="slider-container">
+                <input type="range" min="0" max="10" value="0" class="slider" id="aggression-3">
+                <div class="value-display" id="aggression-value-3">0</div>
+              </div>
+            </div>
+
+            <div class="slider-item defense">
+              <div class="param-header">
+                <div class="emoji">🛡️
+                  <div class="tooltip">Effect: Territory stability<br>How it works: Strengthens your virus's defenses, making it harder for rivals to conquer your occupied territory. Works in conjunction with mutation for resistance.<br>Strategy: Important for holding territory, especially when facing aggressive opponents.</div>
+                </div>
+                <div class="param-text">Defense</div>
+              </div>
+              <div class="slider-container">
+                <input type="range" min="0" max="10" value="0" class="slider" id="defense-3">
+                <div class="value-display" id="defense-value-3">0</div>
+              </div>
+            </div>
+
+            <div class="slider-item energy">
+              <div class="param-header">
+                <div class="emoji">⚡
+                  <div class="tooltip">Effect: Base growth rate<br>How it works: Fundamental rate at which your virus replicates and grows within occupied cells. Higher energy means faster base growth.<br>Strategy: Provides the foundation for all other mechanics. Essential for competitive viability.</div>
+                </div>
+                <div class="param-text">Energy</div>
+              </div>
+              <div class="slider-container">
+                <input type="range" min="0" max="10" value="0" class="slider" id="energy-3">
+                <div class="value-display" id="energy-value-3">0</div>
+              </div>
+            </div>
+
+            <div class="slider-item stealth">
+              <div class="param-header">
+                <div class="emoji">🕵️‍♂️
+                  <div class="tooltip">Effect: Evade detection & boost latency<br>How it works: Allows your virus to remain hidden and can improve latency effectiveness. Also increases initial growth when taking empty cells.<br>Strategy: Useful for surprise attacks and defensive positioning.</div>
+                </div>
+                <div class="param-text">Stealth</div>
+              </div>
+              <div class="slider-container">
+                <input type="range" min="0" max="10" value="0" class="slider" id="stealth-3">
+                <div class="value-display" id="stealth-value-3">0</div>
+              </div>
+            </div>
+
+            <div class="slider-item burst">
+              <div class="param-header">
+                <div class="emoji">💥
+                  <div class="tooltip">Effect: Explosive replication (0–10; high = risky)<br>How it works: Amount of offspring produced in a single replication burst. Higher values cause explosive spread but carry risk of cell death.<br>Strategy: High-risk, high-reward. Can break stalemates but may weaken core territories.</div>
+                </div>
+                <div class="param-text">Burst Size</div>
+              </div>
+              <div class="slider-container">
+                <input type="range" min="0" max="10" value="0" class="slider" id="burst-3">
+                <div class="value-display" id="burst-value-3">0</div>
+              </div>
+            </div>
+
+            <div class="slider-item host">
+              <div class="param-header">
+                <div class="emoji">🌐
+                  <div class="tooltip">Effect: Versatility (penalizes per-cell efficiency)<br>How it works: Number of different host types the virus can infect, but reduces per-cell efficiency. Affects growth calculations.<br>Strategy: Good for diverse environments but reduces individual cell performance.</div>
+                </div>
+                <div class="param-text">Host Range</div>
+              </div>
+              <div class="slider-container">
+                <input type="range" min="0" max="10" value="0" class="slider" id="host-3">
+                <div class="value-display" id="host-value-3">0</div>
+              </div>
+            </div>
+
+            <div class="slider-item latency">
+              <div class="param-header">
+                <div class="emoji">⏳
+                  <div class="tooltip">Effect: Dormancy survival mechanic<br>How it works: Allows your virus to go dormant under attack and awaken later. Higher latency means longer survival in dormant state.<br>Strategy: Excellent for defensive play and creating sleeper agents behind enemy lines.</div>
+                </div>
+                <div class="param-text">Latency</div>
+              </div>
+              <div class="slider-container">
+                <input type="range" min="0" max="10" value="0" class="slider" id="latency-3">
+                <div class="value-display" id="latency-value-3">0</div>
+              </div>
+            </div>
+
+            <div class="slider-item hijack">
+              <div class="param-header">
+                <div class="emoji">🎯
+                  <div class="tooltip">Effect: Intracellular replication speed<br>How it works: How effectively your virus takes over host cell machinery, increasing growth rate.<br>Strategy: Amplifies energy's effect, making it a powerful combo parameter.</div>
+                </div>
+                <div class="param-text">Hijack Efficiency</div>
+              </div>
+              <div class="slider-container">
+                <input type="range" min="0" max="10" value="0" class="slider" id="hijack-3">
+                <div class="value-display" id="hijack-value-3">0</div>
+              </div>
+            </div>
+
+            <div class="slider-item toxin">
+              <div class="param-header">
+                <div class="emoji">☣️
+                  <div class="tooltip">Effect: Direct damage to rivals in contested cells<br>How it works: Harm dealt to competing viruses in shared territories. Causes direct damage during battles.<br>Strategy: Devastating against concentrated enemy territories. Synergizes well with latency.</div>
+                </div>
+                <div class="param-text">Toxin Payload</div>
+              </div>
+              <div class="slider-container">
+                <input type="range" min="0" max="10" value="0" class="slider" id="toxin-3">
+                <div class="value-display" id="toxin-value-3">0</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-item" id="grid-item-4">
+          <div class="player-header">
+            <h3>Player 4</h3>
+            <div class="player-controls">
+              <div class="dice-icon" title="Randomize parameters">🎲</div>
+              <div class="ready-switch">
+                <label class="switch">
+                  <input type="checkbox" id="ready-4">
+                  <span class="slider-round"></span>
+                </label>
+                <span class="ready-label">Ready</span>
+              </div>
+            </div>
+          </div>
+          <div class="sliders-container">
+            <div class="slider-item mutation">
+              <div class="param-header">
+                <div class="emoji">🧬
+                  <div class="tooltip">Effect: Adaptation & takeover resistance<br>How it works: Higher mutation rates help your virus adapt to changing conditions and resist takeover attempts by rival viruses. It also increases initial growth when colonizing empty cells.<br>Strategy: Essential for survival in contested areas and for successful colonization of new territories.</div>
+                </div>
+                <div class="param-text">Mutation</div>
+              </div>
+              <div class="slider-container">
+                <input type="range" min="0" max="10" value="0" class="slider" id="mutation-4">
+                <div class="value-display" id="mutation-value-4">0</div>
+              </div>
+            </div>
+
+            <div class="slider-item aggression">
+              <div class="param-header">
+                <div class="emoji">⚔️
+                  <div class="tooltip">Effect: Spread chance & offensive power<br>How it works: Determines how aggressively your virus spreads and attacks rival strains. Higher aggression increases spread chance and offensive capabilities during battles.<br>Strategy: Critical for expansion, but balance with defensive parameters to avoid being easy to counter.</div>
+                </div>
+                <div class="param-text">Aggression</div>
+              </div>
+              <div class="slider-container">
+                <input type="range" min="0" max="10" value="0" class="slider" id="aggression-4">
+                <div class="value-display" id="aggression-value-4">0</div>
+              </div>
+            </div>
+
+            <div class="slider-item defense">
+              <div class="param-header">
+                <div class="emoji">🛡️
+                  <div class="tooltip">Effect: Territory stability<br>How it works: Strengthens your virus's defenses, making it harder for rivals to conquer your occupied territory. Works in conjunction with mutation for resistance.<br>Strategy: Important for holding territory, especially when facing aggressive opponents.</div>
+                </div>
+                <div class="param-text">Defense</div>
+              </div>
+              <div class="slider-container">
+                <input type="range" min="0" max="10" value="0" class="slider" id="defense-4">
+                <div class="value-display" id="defense-value-4">0</div>
+              </div>
+            </div>
+
+            <div class="slider-item energy">
+              <div class="param-header">
+                <div class="emoji">⚡
+                  <div class="tooltip">Effect: Base growth rate<br>How it works: Fundamental rate at which your virus replicates and grows within occupied cells. Higher energy means faster base growth.<br>Strategy: Provides the foundation for all other mechanics. Essential for competitive viability.</div>
+                </div>
+                <div class="param-text">Energy</div>
+              </div>
+              <div class="slider-container">
+                <input type="range" min="0" max="10" value="0" class="slider" id="energy-4">
+                <div class="value-display" id="energy-value-4">0</div>
+              </div>
+            </div>
+
+            <div class="slider-item stealth">
+              <div class="param-header">
+                <div class="emoji">🕵️‍♂️
+                  <div class="tooltip">Effect: Evade detection & boost latency<br>How it works: Allows your virus to remain hidden and can improve latency effectiveness. Also increases initial growth when taking empty cells.<br>Strategy: Useful for surprise attacks and defensive positioning.</div>
+                </div>
+                <div class="param-text">Stealth</div>
+              </div>
+              <div class="slider-container">
+                <input type="range" min="0" max="10" value="0" class="slider" id="stealth-4">
+                <div class="value-display" id="stealth-value-4">0</div>
+              </div>
+            </div>
+
+            <div class="slider-item burst">
+              <div class="param-header">
+                <div class="emoji">💥
+                  <div class="tooltip">Effect: Explosive replication (0–10; high = risky)<br>How it works: Amount of offspring produced in a single replication burst. Higher values cause explosive spread but carry risk of cell death.<br>Strategy: High-risk, high-reward. Can break stalemates but may weaken core territories.</div>
+                </div>
+                <div class="param-text">Burst Size</div>
+              </div>
+              <div class="slider-container">
+                <input type="range" min="0" max="10" value="0" class="slider" id="burst-4">
+                <div class="value-display" id="burst-value-4">0</div>
+              </div>
+            </div>
+
+            <div class="slider-item host">
+              <div class="param-header">
+                <div class="emoji">🌐
+                  <div class="tooltip">Effect: Versatility (penalizes per-cell efficiency)<br>How it works: Number of different host types the virus can infect, but reduces per-cell efficiency. Affects growth calculations.<br>Strategy: Good for diverse environments but reduces individual cell performance.</div>
+                </div>
+                <div class="param-text">Host Range</div>
+              </div>
+              <div class="slider-container">
+                <input type="range" min="0" max="10" value="0" class="slider" id="host-4">
+                <div class="value-display" id="host-value-4">0</div>
+              </div>
+            </div>
+
+            <div class="slider-item latency">
+              <div class="param-header">
+                <div class="emoji">⏳
+                  <div class="tooltip">Effect: Dormancy survival mechanic<br>How it works: Allows your virus to go dormant under attack and awaken later. Higher latency means longer survival in dormant state.<br>Strategy: Excellent for defensive play and creating sleeper agents behind enemy lines.</div>
+                </div>
+                <div class="param-text">Latency</div>
+              </div>
+              <div class="slider-container">
+                <input type="range" min="0" max="10" value="0" class="slider" id="latency-4">
+                <div class="value-display" id="latency-value-4">0</div>
+              </div>
+            </div>
+
+            <div class="slider-item hijack">
+              <div class="param-header">
+                <div class="emoji">🎯
+                  <div class="tooltip">Effect: Intracellular replication speed<br>How it works: How effectively your virus takes over host cell machinery, increasing growth rate.<br>Strategy: Amplifies energy's effect, making it a powerful combo parameter.</div>
+                </div>
+                <div class="param-text">Hijack Efficiency</div>
+              </div>
+              <div class="slider-container">
+                <input type="range" min="0" max="10" value="0" class="slider" id="hijack-4">
+                <div class="value-display" id="hijack-value-4">0</div>
+              </div>
+            </div>
+
+            <div class="slider-item toxin">
+              <div class="param-header">
+                <div class="emoji">☣️
+                  <div class="tooltip">Effect: Direct damage to rivals in contested cells<br>How it works: Harm dealt to competing viruses in shared territories. Causes direct damage during battles.<br>Strategy: Devastating against concentrated enemy territories. Synergizes well with latency.</div>
+                </div>
+                <div class="param-text">Toxin Payload</div>
+              </div>
+              <div class="slider-container">
+                <input type="range" min="0" max="10" value="0" class="slider" id="toxin-4">
+                <div class="value-display" id="toxin-value-4">0</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/language.js"></script>
+  <script src="js/lab.js"></script>
+</body>
+</html>

@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Complete Architecture - VYRUS v3 Game System</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+      color: #333;
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+    h1, h2, h3, h4, h5 {
+      color: #2c3e50;
+      margin-top: 25px;
+      margin-bottom: 15px;
+    }
+    h1 {
+      font-size: 2.5em;
+      border-bottom: 4px solid #3498db;
+      padding-bottom: 15px;
+      text-align: center;
+      color: #ecf0f1;
+      background: #2c3e50;
+      border-radius: 8px;
+      padding: 20px;
+    }
+    h2 {
+      font-size: 1.8em;
+      border-bottom: 3px solid #95a5a6;
+      padding-bottom: 10px;
+      color: #2980b9;
+    }
+    h3 {
+      font-size: 1.5em;
+      color: #27ae60;
+      margin-top: 20px;
+    }
+    .section {
+      margin: 30px 0;
+      padding: 20px;
+      border-radius: 8px;
+      background: #f8f9fa;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    .subsection {
+      margin: 20px 0;
+      padding: 15px;
+      background: #ffffff;
+      border: 1px solid #e9ecef;
+      border-radius: 6px;
+    }
+    .module {
+      border: 2px solid #3498db;
+      border-radius: 10px;
+      padding: 20px;
+      margin: 15px 0;
+      background: #e3f2fd;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    .interaction-diagram {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      margin: 20px 0;
+      padding: 20px;
+      background: #f1f8e9;
+      border-radius: 8px;
+      border: 1px dashed #388e3c;
+    }
+    .component-box {
+      padding: 12px 16px;
+      background: #2196f3;
+      color: white;
+      border-radius: 6px;
+      font-family: monospace;
+      font-size: 14px;
+      text-align: center;
+      min-width: 120px;
+      margin: 0 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    .arrow {
+      font-size: 24px;
+      color: #f44336;
+      font-weight: bold;
+    }
+    code {
+      background: #f1f1f1;
+      padding: 3px 6px;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 14px;
+      color: #e91e63;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 12px;
+      text-align: left;
+    }
+    th {
+      background-color: #3498db;
+      color: white;
+      font-weight: bold;
+    }
+    tr:nth-child(even) {
+      background-color: #f2f2f2;
+    }
+    ul {
+      margin: 15px 0;
+      padding-left: 25px;
+    }
+    li {
+      margin: 8px 0;
+      line-height: 1.8;
+    }
+    .highlight {
+      background: #fff3cd;
+      border: 1px solid #ffeaa7;
+      padding: 10px;
+      border-radius: 6px;
+      margin: 10px 0;
+    }
+    .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 15px 0;
+    }
+    .tech-badge {
+      background: #3498db;
+      color: white;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+    .feature-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 15px;
+      margin: 20px 0;
+    }
+    .feature-card {
+      background: #e8f5e9;
+      border: 1px solid #c8e6c9;
+      padding: 15px;
+      border-radius: 8px;
+    }
+    .diagram {
+      border: 2px solid #9e9e9e;
+      border-radius: 8px;
+      padding: 15px;
+      background: #fafafa;
+      margin: 20px 0;
+      text-align: center;
+    }
+    .legend {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 10px;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      margin-right: 15px;
+    }
+    .legend-color {
+      width: 20px;
+      height: 20px;
+      margin-right: 8px;
+      border-radius: 4px;
+    }
+    .player-1 { background-color: #ef4444; }
+    .player-2 { background-color: #3b82f6; }
+    .player-3 { background-color: #10b981; }
+    .player-4 { background-color: #8b5cf6; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Complete Architecture - VYRUS v3 Game System</h1>
+    
+    <div class="tech-stack">
+      <div class="tech-badge">Bun Runtime</div>
+      <div class="tech-badge">Vite Build Tool</div>
+      <div class="tech-badge">Web Workers</div>
+      <div class="tech-badge">Canvas API</div>
+      <div class="tech-badge">TypeScript</div>
+      <div class="tech-badge">Modern CSS</div>
+    </div>
+    
+    <div class="section">
+      <h2>1. Project Overview</h2>
+      <p>VYRUS v3 is an advanced real-time strategy game featuring 4-player battle simulations on a 128x128 cellular automata grid. The game implements sophisticated viral mechanics including mutation, aggression, defense, energy, stealth, burst, host range, latency, hijack efficiency, and toxin payload parameters. The system leverages modern web technologies to deliver high-performance gameplay with smooth visualization.</p>
+      
+      <div class="highlight">
+        <strong>Core Features:</strong>
+        <ul>
+          <li>Real-time 4-player battle simulation</li>
+          <li>Advanced viral mechanics with 10 adjustable parameters</li>
+          <li>Web Worker-based computation for smooth performance</li>
+          <li>Hardware-accelerated Canvas rendering</li>
+          <li>Internationalized interface (English/Russian)</li>
+          <li>Modular architecture with pure functions</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>2. Complete File System Hierarchy</h2>
+      <pre style="background: #2c3e50; color: #ecf0f1; padding: 20px; border-radius: 8px; overflow-x: auto;">
+C:\__Qwen1\vyrus\BUNv5\
+├── bun_stack.html
+├── gameplay.html
+├── package.json
+├── tsconfig.json
+├── vite.config.ts
+├── arch001.html                    ← THIS DOCUMENT
+├── public/
+│   ├── index.html                 ← Welcome screen
+│   ├── lab.html                   ← Main game configuration
+│   ├── about.html                 ← Information & instructions
+│   ├── sandbox.html               ← Testing environment
+│   ├── fnt/
+│   │   ├── PIXY.ttf              ← Custom game font
+│   │   └── PIXY.otf              ← Custom game font
+│   ├── js/
+│   │   ├── language.js           ← I18n & language switching
+│   │   ├── start.js              ← Welcome screen logic
+│   │   ├── lab.js                ← Lab screen logic
+│   │   ├── sandbox.js            ← Sandbox testing logic
+│   │   └── ...
+│   ├── styles/
+│   │   ├── start.css             ← Welcome screen styling
+│   │   ├── lab.css               ← Lab screen styling
+│   │   ├── about.css             ← Info page styling
+│   │   ├── sandbox.css           ← Sandbox environment styling
+│   │   └── ...
+│   └── icons/                    ← UI icon assets
+├── src/
+│   ├── core/
+│   │   ├── types.ts              ← Core type definitions
+│   │   └── mechanics/
+│   │       ├── combat.ts         ← Combat resolution logic
+│   │       ├── burst.ts          ← Burst mechanics logic
+│   │       └── spread.ts         ← Spread mechanics logic
+│   ├── workers/
+│   │   └── simulation.worker.ts  ← Game simulation engine
+│   ├── rendering/
+│   │   └── CanvasRenderer.ts     ← Canvas visualization
+│   └── modules/
+├── dist/                         ← Generated by build process
+└── node_modules/                 ← Dependencies
+      </pre>
+    </div>
+
+    <div class="section">
+      <h2>3. Modular Architecture</h2>
+      
+      <div class="module">
+        <h3>3.1 Frontend Interface Layer</h3>
+        <p><strong>Location:</strong> <code>public/</code></p>
+        <p>This layer provides the user interface and client-side application logic. It manages user interactions, navigation, and parameter configuration.</p>
+        
+        <div class="subsection">
+          <h4>Primary HTML Pages</h4>
+          <table>
+            <tr>
+              <th>Page</th>
+              <th>Purpose</th>
+              <th>Features</th>
+            </tr>
+            <tr>
+              <td><code>index.html</code></td>
+              <td>Welcome screen</td>
+              <td>Language switching (EN/RU), "Press Start" button</td>
+            </tr>
+            <tr>
+              <td><code>lab.html</code></td>
+              <td>Main game config</td>
+              <td>Parameter sliders (10 per player × 4 players), player headers, dice icons, ready switches, burger menu</td>
+            </tr>
+            <tr>
+              <td><code>about.html</code></td>
+              <td>Information</td>
+              <td>Setup instructions, technology stack</td>
+            </tr>
+            <tr>
+              <td><code>sandbox.html</code></td>
+              <td>Testing env</td>
+              <td>Experimental mechanics testing, debug controls</td>
+            </tr>
+          </table>
+        </div>
+        
+        <div class="subsection">
+          <h4>CSS Styling Components</h4>
+          <table>
+            <tr>
+              <th>File</th>
+              <th>Description</th>
+              <th>Features</th>
+            </tr>
+            <tr>
+              <td><code>styles/start.css</code></td>
+              <td>Welcome screen styles</td>
+              <td>Dark theme, language switch animation, start button</td>
+            </tr>
+            <tr>
+              <td><code>styles/lab.css</code></td>
+              <td>Lab screen styles</td>
+              <td>4-grid layout, parameter sliders, player headers, toggle switches</td>
+            </tr>
+            <tr>
+              <td><code>styles/about.css</code></td>
+              <td>Info page styles</td>
+              <td>Documentation styling, instruction formatting</td>
+            </tr>
+            <tr>
+              <td><code>styles/sandbox.css</code></td>
+              <td>Sandbox styles</td>
+              <td>Testing environment layout, debug controls</td>
+            </tr>
+          </table>
+        </div>
+        
+        <div class="subsection">
+          <h4>Client-Side JavaScript</h4>
+          <table>
+            <tr>
+              <th>File</th>
+              <th>Purpose</th>
+              <th>Functionality</th>
+            </tr>
+            <tr>
+              <td><code>js/language.js</code></td>
+              <td>Internationalization</td>
+              <td>Language switching, translation management</td>
+            </tr>
+            <tr>
+              <td><code>js/start.js</code></td>
+              <td>Start screen logic</td>
+              <td>Navigation to lab screen</td>
+            </tr>
+            <tr>
+              <td><code>js/lab.js</code></td>
+              <td>Lab screen logic</td>
+              <td>Slider interactions, dice randomization, ready switches</td>
+            </tr>
+            <tr>
+              <td><code>js/sandbox.js</code></td>
+              <td>Sandbox logic</td>
+              <td>Testing environment controls</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+      
+      <div class="module">
+        <h3>3.2 Core Game Logic Layer</h3>
+        <p><strong>Location:</strong> <code>src/core/</code></p>
+        <p>This layer encapsulates all game mechanics using pure functions with no side effects. It provides a clean, testable, and predictable foundation for game behavior.</p>
+        
+        <div class="subsection">
+          <h4>Type Definitions</h4>
+          <ul>
+            <li><code>types.ts</code> - Defines <code>VirusParams</code> interface with 10 parameters (mutation, aggression, defense, energy, stealth, burstSize, hostRange, latency, hijackEfficiency, toxinPayload)</li>
+            <li><code>CellState</code> interface defining grid cell properties (owner: 0-4, growth: 0-255, burstCooldown: 0-255, isLatent: boolean)</li>
+          </ul>
+        </div>
+        
+        <div class="subsection">
+          <h4>Mechanics Modules</h4>
+          <table>
+            <tr>
+              <th>Module</th>
+              <th>Function</th>
+              <th>Purpose</th>
+            </tr>
+            <tr>
+              <td><code>mechanics/combat.ts</code></td>
+              <td><code>resolveCombat()</code></td>
+              <td>Calculates outcome when two viral strains meet (attacker/defender dynamics)</td>
+            </tr>
+            <tr>
+              <td><code>mechanics/burst.ts</code></td>
+              <td><code>applyBurst()</code></td>
+              <td>Handles explosive replication mechanics when growth threshold reached</td>
+            </tr>
+            <tr>
+              <td><code>mechanics/spread.ts</code></td>
+              <td><code>trySpread()</code></td>
+              <td>Manages territorial expansion between adjacent cells</td>
+            </tr>
+          </table>
+          <p><em>All functions are pure with deterministic outputs based on inputs</em></p>
+        </div>
+      </div>
+      
+      <div class="module">
+        <h3>3.3 Simulation Engine (Web Worker)</h3>
+        <p><strong>Location:</strong> <code>src/workers/simulation.worker.ts</code></p>
+        <p>This module runs the core simulation in a separate thread, preventing UI blocking during intensive calculations. It manages the 128×128 grid state and processes all game mechanics.</p>
+        
+        <div class="subsection">
+          <h4>Core Functions</h4>
+          <ul>
+            <li><code>initGrid()</code> - Initializes 128×128 grid with 4 players positioned in corners (Player 1 at 16,16; Player 2 at 111,16; Player 3 at 16,111; Player 4 at 111,111)</li>
+            <li><code>stepSimulation()</code> - Processes a single time step (Δt = 1/30s) applying all mechanics</li>
+            <li><code>applyBurst()</code> - Triggers explosive replication mechanics affecting nearby cells</li>
+            <li><code>trySpread()</code> - Manages territorial expansion between cells</li>
+          </ul>
+        </div>
+        
+        <div class="subsection">
+          <h4>Simulation Mechanics</h4>
+          <ul>
+            <li><strong>Growth:</strong> Calculates based on energy and hijackEfficiency parameters</li>
+            <li><strong>Burst:</strong> Activates when growth ≥ 240 (0.94) and cooldown = 0</li>
+            <li><strong>Combat:</strong> Resolves conflicts between different viral strains</li>
+            <li><strong>Spread:</strong> Manages territorial expansion with parameter-based success chances</li>
+          </ul>
+        </div>
+        
+        <div class="subsection">
+          <h4>Communication Protocol</h4>
+          <table>
+            <tr>
+              <th>Message Type</th>
+              <th>Purpose</th>
+              <th>Data Format</th>
+            </tr>
+            <tr>
+              <td><code>INIT</code></td>
+              <td>Initialize simulation</td>
+              <td>{width, height, playerParamSets}</td>
+            </tr>
+            <tr>
+              <td><code>STEP</code></td>
+              <td>Advance simulation</td>
+              <td>{}</td>
+            </tr>
+            <tr>
+              <td><code>STEP_RESULT</code></td>
+              <td>Return updated state</td>
+              <td>{buffers, activeCells, events}</td>
+            </tr>
+          </table>
+          <p><em>Uses transferable objects (ArrayBuffer) for efficient data transfer</em></p>
+        </div>
+      </div>
+      
+      <div class="module">
+        <h3>3.4 Visualization Engine</h3>
+        <p><strong>Location:</strong> <code>src/rendering/CanvasRenderer.ts</code></p>
+        <p>This module renders the game state to HTML5 Canvas with optimized performance. It visualizes the 128×128 grid and special effects for game events.</p>
+        
+        <div class="subsection">
+          <h4>Main Function</h4>
+          <p><code>renderBattleFrame(ctx, gridBuffers, events, width, height, cellSize)</code></p>
+          <ul>
+            <li>Renders grid cells with growth-based color interpolation</li>
+            <li>Applies transparency for latent cells</li>
+            <li>Draws borders with thickness based on growth levels</li>
+            <li>Displays visual effects for bursts, combat, and spread events</li>
+            <li>Manages active effects with timed fading</li>
+          </ul>
+        </div>
+        
+        <div class="subsection">
+          <h4>Color Mapping</h4>
+          <div class="diagram">
+            <p>Color interpolation: Growth 0 → #334155 (dark blue) → Player Color</p>
+            <div class="legend">
+              <div class="legend-item">
+                <div class="legend-color player-1"></div>
+                <span>Player 1: #ef4444 (Red)</span>
+              </div>
+              <div class="legend-item">
+                <div class="legend-color player-2"></div>
+                <span>Player 2: #3b82f6 (Blue)</span>
+              </div>
+              <div class="legend-item">
+                <div class="legend-color player-3"></div>
+                <span>Player 3: #10b981 (Green)</span>
+              </div>
+              <div class="legend-item">
+                <div class="legend-color player-4"></div>
+                <span>Player 4: #8b5cf6 (Purple)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="subsection">
+          <h4>Visual Effects</h4>
+          <table>
+            <tr>
+              <th>Effect Type</th>
+              <th>Visual</th>
+              <th>Duration</th>
+            </tr>
+            <tr>
+              <td><code>burst</code></td>
+              <td>Orange circle (radius=4, opacity=0.8)</td>
+              <td>200ms</td>
+            </tr>
+            <tr>
+              <td><code>combat</code></td>
+              <td>Red flash (radius=3, opacity=0.6)</td>
+              <td>150ms</td>
+            </tr>
+            <tr>
+              <td><code>spread</code></td>
+              <td>Green pulse (radius 2-6, opacity 0.7-0)</td>
+              <td>300ms</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>4. System Interaction Diagrams</h2>
+      
+      <div class="subsection">
+        <h3>4.1 Data Flow Architecture</h3>
+        <div class="interaction-diagram">
+          <div class="component-box">User</div>
+          <div class="arrow">→</div>
+          <div class="component-box">Parameter<br>Sliders</div>
+          <div class="arrow">→</div>
+          <div class="component-box">lab.html</div>
+          <div class="arrow">→</div>
+          <div class="component-box">PostMessage<br>(INIT)</div>
+          <div class="arrow">→</div>
+          <div class="component-box">simulation<br>.worker.ts</div>
+          <div class="arrow">→</div>
+          <div class="component-box">CanvasRenderer<br>.ts</div>
+          <div class="arrow">→</div>
+          <div class="component-box">Canvas</div>
+        </div>
+      </div>
+      
+      <div class="subsection">
+        <h3>4.2 Game Loop Architecture</h3>
+        <div class="interaction-diagram">
+          <div class="component-box">Main Thread</div>
+          <div class="arrow">→</div>
+          <div class="component-box">RequestAnimationFrame</div>
+          <div class="arrow">→</div>
+          <div class="component-box">STEP Message</div>
+          <div class="arrow">→</div>
+          <div class="component-box">Web Worker</div>
+          <div class="arrow">→</div>
+          <div class="component-box">STEP_RESULT</div>
+          <div class="arrow">→</div>
+          <div class="component-box">CanvasRenderer</div>
+          <div class="arrow">→</div>
+          <div class="component-box">Render</div>
+        </div>
+      </div>
+      
+      <div class="subsection">
+        <h3>4.3 Mechanics Integration</h3>
+        <div class="interaction-diagram">
+          <div class="component-box">simulation<br>.worker.ts</div>
+          <div class="arrow">→</div>
+          <div class="component-box">combat.ts<br>resolveCombat()</div>
+          <div class="arrow">→</div>
+          <div class="component-box">burst.ts<br>applyBurst()</div>
+          <div class="arrow">→</div>
+          <div class="component-box">spread.ts<br>trySpread()</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>5. Parameter System Architecture</h2>
+      
+      <div class="feature-list">
+        <div class="feature-card">
+          <h4>🧬 Mutation</h4>
+          <p>Effect: Adaptation & takeover resistance</p>
+          <p>Higher rates improve adaptation and initial growth</p>
+        </div>
+        <div class="feature-card">
+          <h4>⚔️ Aggression</h4>
+          <p>Effect: Spread chance & offensive power</p>
+          <p>Determines replication and attack strength</p>
+        </div>
+        <div class="feature-card">
+          <h4>🛡️ Defense</h4>
+          <p>Effect: Territory stability</p>
+          <p>Strengthens defenses against rivals</p>
+        </div>
+        <div class="feature-card">
+          <h4>⚡ Energy</h4>
+          <p>Effect: Base growth rate</p>
+          <p>Fundamental replication rate</p>
+        </div>
+        <div class="feature-card">
+          <h4>🕵️‍♂️ Stealth</h4>
+          <p>Effect: Evasion & latency</p>
+          <p>Improves detection avoidance</p>
+        </div>
+        <div class="feature-card">
+          <h4>💥 Burst Size</h4>
+          <p>Effect: Explosive replication</p>
+          <p>Offspring quantity in bursts</p>
+        </div>
+        <div class="feature-card">
+          <h4>🌐 Host Range</h4>
+          <p>Effect: Versatility</p>
+          <p>Number of compatible hosts</p>
+        </div>
+        <div class="feature-card">
+          <h4>⏳ Latency</h4>
+          <p>Effect: Dormancy survival</p>
+          <p>Survival under attack</p>
+        </div>
+        <div class="feature-card">
+          <h4>🎯 Hijack Efficiency</h4>
+          <p>Effect: Replication speed</p>
+          <p>Takes over host machinery</p>
+        </div>
+        <div class="feature-card">
+          <h4>☣️ Toxin Payload</h4>
+          <p>Effect: Direct damage</p>
+          <p>Damage to rival viruses</p>
+        </div>
+      </div>
+      
+      <div class="subsection">
+        <h3>Constraint System</h3>
+        <p>Each player has a maximum sum of 10 across all parameter values, enforcing strategic decision-making.</p>
+        <p>Parameters are converted from 0-10 (UI) to 0.0-1.0 (simulation) via division by 10.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>6. Key Architectural Patterns</h2>
+      
+      <div class="subsection">
+        <h3>6.1 Separation of Concerns</h3>
+        <ul>
+          <li><strong>UI Layer:</strong> Presentation and user interaction (HTML/CSS/JS)</li>
+          <li><strong>Logic Layer:</strong> Pure game mechanics (TypeScript modules)</li>
+          <li><strong>Computation Layer:</strong> Simulation engine (Web Worker)</li>
+          <li><strong>Rendering Layer:</strong> Visual output (Canvas API)</li>
+        </ul>
+      </div>
+      
+      <div class="subsection">
+        <h3>6.2 Performance Optimizations</h3>
+        <ul>
+          <li><strong>Web Workers:</strong> Offloads simulation from main thread</li>
+          <li><strong>Transferable Objects:</strong> Zero-copy buffer transfers</li>
+          <li><strong>Active Cells:</strong> Only processes active grid regions</li>
+          <li><strong>Fixed Timesteps:</strong> 30 FPS for consistent behavior</li>
+          <li><strong>Selective Rendering:</strong> Only redraws changed cells</li>
+        </ul>
+      </div>
+      
+      <div class="subsection">
+        <h3>6.3 Pure Function Design</h3>
+        <ul>
+          <li>All mechanics functions are deterministic</li>
+          <li>No side effects within mechanics modules</li>
+          <li>Easier to test and debug</li>
+          <li>Predictable behavior across different environments</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>7. Scalability & Extensibility</h2>
+      
+      <div class="subsection">
+        <h3>7.1 Module Expansion Points</h3>
+        <ul>
+          <li><strong>New Mechanics:</strong> Add to <code>src/core/mechanics/</code> following pure function pattern</li>
+          <li><strong>Additional Effects:</strong> Extend <code>CanvasRenderer.ts</code> with new visualizations</li>
+          <li><strong>More Players:</strong> Adjust grid initialization and player indexing</li>
+          <li><strong>Game Modes:</strong> Modify simulation parameters via worker initialization</li>
+        </ul>
+      </div>
+      
+      <div class="subsection">
+        <h3>7.2 Performance Scaling</h3>
+        <ul>
+          <li><strong>Grid Size:</strong> Adjustable via width/height parameters</li>
+          <li><strong>Thread Pool:</strong> Multiple workers for larger grids</li>
+          <li><strong>LOD Rendering:</strong> Different detail levels based on zoom</li>
+          <li><strong>Chunking:</strong> Divide large grids into processable sections</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>8. Technology Stack Benefits</h2>
+      
+      <div class="subsection">
+        <h3>8.1 Bun Runtime Advantages</h3>
+        <ul>
+          <li>Extremely fast startup times</li>
+          <li>Native TypeScript compilation</li>
+          <li>Integrated testing and bundling</li>
+          <li>Node.js compatibility without overhead</li>
+        </ul>
+      </div>
+      
+      <div class="subsection">
+        <h3>8.2 Vite Build Tool Benefits</h>
+        <ul>
+          <li>Near-instantaneous hot module replacement</li>
+          <li>Optimized production builds</li>
+          <li>Native ES module support</li>
+          <li>Automatic dependency pre-bundling</li>
+        </ul>
+      </div>
+      
+      <div class="subsection">
+        <h3>8.3 Canvas API Advantages</h3>
+        <ul>
+          <li>Hardware-accelerated rendering</li>
+          <li>Direct pixel manipulation</li>
+          <li>Efficient for large grid visualization</li>
+          <li>Custom visual effects with WebGL potential</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

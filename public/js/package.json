@@ -1,0 +1,16 @@
+{
+  "name": "vyrus-v3",
+  "module": "index.ts",
+  "type": "module",
+  "scripts": {
+    "dev": "bun run index.ts",
+    "build": "bun run build:core && bun run build:worker && bun run build:lab",
+    "build:core": "bun build src/core/**/*.ts --outdir public/js/core --target browser --minify",
+    "build:worker": "bun build src/workers/simulation.worker.ts --outfile public/js/simulation.worker.js --target browser --format iife",
+    "build:lab": "bun build public/js/lab.ts --outfile public/js/lab.js --target browser --format iife",
+    "zip:yandex": "cd public && zip -r ../vyrus-yandex.zip . -x \"*.ts\" \"*.map\" \"node_modules/*\" \".git*\""
+  },
+  "devDependencies": {
+    "bun-types": "latest"
+  }
+}

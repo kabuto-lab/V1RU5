@@ -1,0 +1,5 @@
+{
+  "scripts": {
+    "build": "bun build public/js/lab.js --outfile public/js/lab.min.js --target browser --minify"
+  }
+}

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VYRUS v3 — Start Screen</title>
+    <link rel="preload" href="fnt/PIXY.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fnt/PIXY.woff" as="font" type="font/woff" crossorigin>
+    <link rel="preload" href="fnt/PIXY.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="preload" href="fnt/PIXY.otf" as="font" type="font/otf" crossorigin>
+    <link rel="stylesheet" href="styles/start.css">
+</head>
+<body>
+<div class="container">
+    <div class="screen start-screen">
+        <h1 data-i18n="welcome">Welcome to VYRUS v3</h1>
+
+        <div class="lang-switch">
+            <button id="lang-en" class="lang-btn">EN</button>
+            <button id="lang-ru" class="lang-btn">RU</button>
+        </div>
+
+        <!-- Основные кнопки -->
+        <div class="start-btn-container" style="display: flex; flex-direction: column; gap: 12px; margin-top: 30px;">
+            <a href="lab.html" class="start-btn" style="text-decoration: none; color: inherit;">
+                🧬 Lab — Configure 4 Viruses
+            </a>
+            <a href="sandbox.html" class="start-btn" style="text-decoration: none; color: inherit; background: #6b7280;">
+                ⚗️ Sandbox — Test Mechanics
+            </a>
+        </div>
+
+        <!-- Информация -->
+        <div style="margin-top: 30px; color: #94a3b8; font-size: 0.9em; max-width: 500px; line-height: 1.5;">
+            <p>
+                VYRUS v3 — real-time strategy game where 4 viruses battle for dominance.<br>
+                Configure parameters (10 points each), then watch the battle unfold on a 128×128 grid.
+            </p>
+        </div>
+    </div>
+</div>
+
+<script src="js/language.js"></script>
+<script>
+    // Обновляем стили кнопок под start.css
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.start-btn').forEach(btn => {
+        btn.style.display = 'block';
+        btn.style.width = '100%';
+        btn.style.maxWidth = '300px';
+        btn.style.margin = '0 auto';
+        btn.style.padding = '16px';
+        btn.style.border = 'none';
+        btn.style.borderRadius = '8px';
+        btn.style.fontSize = '1.1em';
+        btn.style.fontWeight = 'bold';
+        btn.style.cursor = 'pointer';
+        btn.style.background = '#10b981';
+        btn.style.color = 'white';
+        btn.style.boxShadow = '0 4px 6px rgba(0,0,0,0.1)';
+        btn.style.textAlign = 'center';
+      });
+    });
+</script>
+</body>
+</html>
